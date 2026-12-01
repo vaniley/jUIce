@@ -30,3 +30,11 @@ The packaged JAR ran under Fabric Loader 0.20.1 and Temurin 25.0.5+8 on Linux/Xv
 - Ran 26 passing automated tests and checked ZIP integrity. Two forced packaging runs of the final code produced identical distributable bytes.
 
 The matrix above tracks remaining checks, including sustained frame-time comparisons, resource packs, Vulkan and optional mod combinations.
+
+
+## Alpha.2 checks
+
+- Verified the More tab, deferred tooltip rendering, text entry and selection, and the world list's wheel and scrollbar paths with packaged alpha.2.
+- Loaded an alpha.1 configuration, changed a setting and verified that the file saved as schema 2 with the new flags. Automated checks cover Custom edits and reloads with Reduce Motion retained.
+- Used a separate local world to check the selected hotbar frame, XP gain, health, effect icons, and action-bar messages. X11 frame captures contained intermediate positions for the adjacent hotbar transition and XP fill. A separate Custom run with Reduce Motion moved directly to the new slot and XP values.
+- Passed 34 automated tests, covering the core, config migration, tooltip timing, list scroll state, and text field feedback.

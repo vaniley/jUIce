@@ -9,6 +9,9 @@
 | Item pickup | Scale response anchored to the cursor |
 | Item placement and count | Responsive damped pulses on the tracked interaction |
 | Sliders | Responsive deformation during drag, small visual smoothing outside drag |
+| Tooltips | 125 ms fade from readable opacity and up to 1.4% initial shrink |
+| Menu arrival | Up to 1.75 GUI pixels of lift and 180 ms scrim fade |
+| Menu stagger | Optional 20 ms between eligible widgets, capped at 60 ms |
 
 The presets adjust the strength, angular frequency, and damping ratio. Physical response uses displacement and velocity endpoints. Short input interruptions carry the current spring velocity forward. When an element reaches the configured displacement and velocity thresholds, its spring snaps to rest. A frame gap over 1.5 seconds clears transient widget and inventory state before settling toward the current visual targets.
 

@@ -8,6 +8,7 @@ jUIce is a client-side Fabric mod that gives vanilla Minecraft controls a physic
 | --- | --- |
 | Buttons | Hover scale, magnetic motion, diagonal shine, press, focus, highlight, shadow, and toggle response |
 | Sliders | Animated handle emphasis, drag deformation, and settling |
+| Extended UI | Tooltip fade and scale, smooth selection-list scrolling, text field focus and caret, short menu transitions, and HUD feedback |
 | Containers | Item hover scale, magnetism, tilt, slot highlight, carried item pickup, nearby placement and count pulses, and durability width transitions on tracked slots |
 | Settings | Presets, per-effect controls, live preview, English and Russian, optional Mod Menu entry point |
 
@@ -32,6 +33,6 @@ Use JDK 25 from your terminal.
 ./gradlew :animation-core:benchmark
 ```
 
-The smoke task launches the packaged artifact in a separate test profile. The installable JAR is `build/libs/juice-0.1.0-alpha.1.jar`. See [Architecture](docs/ARCHITECTURE.md), [Configuration](docs/CONFIGURATION.md), and [Roadmap](docs/ROADMAP.md).
+The smoke task launches the packaged artifact in a separate test profile. The installable JAR is `build/libs/juice-0.1.0-alpha.2.jar`. See [Architecture](docs/ARCHITECTURE.md), [Configuration](docs/CONFIGURATION.md), and [Roadmap](docs/ROADMAP.md).
 
 The repository uses the MIT License as a provisional choice pending confirmation for public release.

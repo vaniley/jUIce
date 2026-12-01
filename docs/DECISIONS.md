@@ -23,3 +23,12 @@ Observe recent carried and hovered stack changes for local feedback. Animate the
 ## 006 · Release and licensing
 
 Use MIT provisionally. Confirm the license, platform accounts, and project metadata before public release. CI builds artifacts without publishing them.
+
+
+## 007 · List wheel motion uses one scroll offset
+
+Advance the standard selection list's vanilla scroll position while wheel inertia is active. Draw, click, and locate rows in this one coordinate space. Release pending wheel motion on direct keyboard or scrollbar updates.
+
+## 008 · Screen motion is tied to actual navigation
+
+Arm a short arrival on selected menu screen changes. Screen initialization and layout rebuilds keep their existing lifecycle. Animate common controls locally and fade a low-opacity scrim before deferred elements. Close or redirect immediately on vanilla input. Delay only the small visual lift when stagger is enabled.

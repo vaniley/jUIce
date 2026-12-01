@@ -25,4 +25,4 @@ A local run on an AMD Ryzen 5 2600 with Eclipse Temurin 25.0.5+8 used five warm-
 3. Capture three alternating runs each for vanilla Fabric, jUIce installed and disabled, and jUIce enabled with Juicy. Record the median and 95th and 99th percentiles of frame time alongside renderer, JVM, and machine.
 4. Use JFR allocation and CPU profiles to investigate a repeatable regression. Leave jUIce debug mode off. Include repeated screen opens and closures in the memory check.
 
-No controlled in-game A/B result is available yet.
+No controlled in-game A/B result is available yet. Profile large selection lists separately because updates use vanilla entry repositioning as the rendered scroll offset changes.
