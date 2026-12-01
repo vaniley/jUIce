@@ -1,0 +1,9 @@
+# Vision
+
+Vanilla Minecraft, but every interaction feels better.
+
+A button should acknowledge a pointer or keyboard action quickly. A selected item should feel attached to the pointer. Browsing a long menu should remain predictable. When input stops, the interface should settle.
+
+Preserve resource-pack sprites, pixel art, layout, narration, control semantics, and player muscle memory. Develop motion per control and preserve the original coordinate space for input. Favor bounded effects with visibly distinct hover, press, and focus states. Provide a global switch and a reduced-motion preset.
+
+The first release focuses on everyday controls and common inventory interactions. Add larger surfaces after visual and compatibility testing establishes reliable layer and input behavior.

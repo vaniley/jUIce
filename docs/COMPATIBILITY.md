@@ -25,7 +25,7 @@ These seams operate during GUI extraction. Minecraft submits the extracted rende
 
 ## Mod and resource pack checks
 
-The risk notes below are based on upstream source and published versions. Each mod combination needs a separate in-game check.
+The risk notes below are based on upstream source and published versions. Each mod combination needs a separate in-game check. Button sprites submitted by vanilla’s default background hook receive the face effects. Custom image buttons can use the scale and movement from the general button extraction hook.
 
 | Project | Overlap and checks |
 | --- | --- |

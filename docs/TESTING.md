@@ -1,0 +1,32 @@
+# Testing
+
+## Automated
+
+Run `./gradlew build` on JDK 25. Tests check analytic spring regimes, different frame steps, retargeting, edge conditions, easing, interpolation, and config loading and migration. Java compilation enables lint checks. The Gradle Wrapper checks its distribution SHA-256 and GitHub Actions validates the committed wrapper.
+
+Run `./gradlew :animation-core:benchmark` for the core microbenchmark. Use `./gradlew smokeClient` to run a staged copy of the packaged JAR in `build/smoke-client`. This profile keeps test worlds and configuration outside normal player profiles.
+
+## Client verification matrix
+
+| Area | Scenarios to exercise |
+| --- | --- |
+| Menus | Title, pause, graphical and sound settings, server list, world list |
+| Widgets | Fast boundary crossing, press/release, keyboard tab and activation, disabled controls, low and high slider endpoints |
+| Inventory | Player, creative, chest, shulker, furnace, crafting; pickup/drop, right click, drag distribution and shift-click |
+| Rendering | Adjacent items, stack counts, bar transitions, enchanted glint, 2D/3D replacement pack models, tooltip layering |
+| Display | GUI scales, resize, focus loss and restore, fullscreen/windowed, low/high FPS, Vulkan and OpenGL where available |
+| Settings | Reset, effect changes during play, reduced motion, Russian and English, Mod Menu installed and absent |
+| Integration | Each compatible mod and backend listed in [Compatibility](COMPATIBILITY.md) in isolation, then common combinations |
+
+## Verified in the local alpha smoke test
+
+The packaged JAR ran under Fabric Loader 0.20.1 and Temurin 25.0.5+8 on Linux/Xvfb with Mesa llvmpipe OpenGL. The test used a 960 × 540 window, the vanilla resource pack, and no optional mods. The English run used GUI scale 2. A second run of the final package used Russian and GUI scale 1.
+
+- Opened the title screen, Options, and the world list. Opened and used the multiplayer confirmation checkbox without joining a server.
+- Opened jUIce Settings from the title, dragged the preview slider, clicked the item preview, and saved the debug option. The saved file contained the changed debug flag.
+- Checked Russian settings and preview text. Dragged the vanilla master volume slider to both endpoints.
+- Created a local world and opened the pause screen, creative inventory, survival inventory, and a chest.
+- Hovered item and empty slots. Picked up and placed items, moved a damaged pickaxe, and shift-clicked it from the hotbar into the chest. The count and durability decorations used their usual anchors.
+- Ran 26 passing automated tests and checked ZIP integrity. Two forced packaging runs of the final code produced identical distributable bytes.
+
+The matrix above tracks remaining checks, including sustained frame-time comparisons, resource packs, Vulkan and optional mod combinations.
