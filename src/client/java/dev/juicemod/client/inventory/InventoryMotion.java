@@ -39,11 +39,12 @@ public final class InventoryMotion {
         }
         int count = carried.getCount();
         Item item = count > 0 ? carried.getItem() : null;
-        if (sampledCarried && carriedCount == 0 && count > 0 && config.inventory().pickup() && !quickCrafting) {
+        boolean animatePickup = config.inventory().pickup() && !config.extended().reducedMotion() && !quickCrafting;
+        if (sampledCarried && carriedCount == 0 && count > 0 && animatePickup) {
             pickup.snap(1);
             pickup.setTarget(0);
         }
-        if (count == 0 || !config.inventory().pickup() || quickCrafting) {
+        if (count == 0 || !animatePickup) {
             pickup.snap(0);
         }
         double speed = config.springFrequency() * config.speed();
@@ -228,18 +229,19 @@ public final class InventoryMotion {
                             boolean allowStackEffects, int mouseX, int mouseY) {
             JuiceConfig.Inventory effects = config.inventory();
             intensity = (float) config.intensity();
-            tilt = (float) Math.toRadians(effects.tiltDegrees());
-            hoverScale = (float) effects.hoverScale() - 1;
-            distance = (float) effects.magnetism();
+            boolean spatial = !config.extended().reducedMotion();
+            tilt = spatial ? (float) Math.toRadians(effects.tiltDegrees()) : 0;
+            hoverScale = spatial ? (float) effects.hoverScale() - 1 : 0;
+            distance = spatial ? (float) effects.magnetism() : 0;
 
             ItemStack stack = slot.getItem();
             int newCount = stack.getCount();
             Item newItem = newCount > 0 ? stack.getItem() : null;
             boolean entered = item != newItem;
-            if (entered) {
+            if (entered || !spatial) {
                 impact.snap(0);
             }
-            if (sampled && allowStackEffects && newItem != null) {
+            if (spatial && sampled && allowStackEffects && newItem != null) {
                 if (effects.placement() && placing == newItem && (entered || newCount > count)) {
                     impact.snap(-0.055);
                     impact.setTarget(0);
@@ -257,15 +259,15 @@ public final class InventoryMotion {
             boolean overItem = targeted && newCount > 0;
             updateSpring(hover, overItem ? 1 : 0, seconds, omega, damping);
             boolean point = overItem && (distance != 0 || tilt != 0);
-            double offsetX = (mouseX - slot.x - 8) / 8.0;
-            double offsetY = (mouseY - slot.y - 8) / 8.0;
-            double normalizer = Math.max(1, Math.hypot(offsetX, offsetY));
-            updateSpring(x, point ? offsetX / normalizer : 0, seconds, omega, damping);
-            updateSpring(y, point ? offsetY / normalizer : 0, seconds, omega, damping);
+            double offsetX = point ? (mouseX - slot.x - 8) / 8.0 : 0;
+            double offsetY = point ? (mouseY - slot.y - 8) / 8.0 : 0;
+            double normalizer = point ? Math.max(1, Math.hypot(offsetX, offsetY)) : 1;
+            updateSpring(x, offsetX / normalizer, seconds, omega, damping);
+            updateSpring(y, offsetY / normalizer, seconds, omega, damping);
             updateSpring(highlight, targeted && effects.slotOpacity() > 0 ? 1 : 0, seconds, omega, 1);
             impact.advance(seconds, Math.min(1000, omega * 1.25), damping);
 
-            boolean hasBar = effects.durability() && stack.isBarVisible();
+            boolean hasBar = spatial && effects.durability() && stack.isBarVisible();
             if (hasBar) {
                 int width = stack.getBarWidth();
                 if (entered || !hadBar) {

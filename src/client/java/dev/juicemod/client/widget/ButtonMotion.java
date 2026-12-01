@@ -62,6 +62,22 @@ public final class ButtonMotion {
                 pressing = false;
             }
         }
+        step(highlight, hovered ? options.highlightOpacity() * strength : 0, delta, frequency, 1);
+        step(focus, focused ? options.focusOpacity() * strength : 0, delta, frequency, 1);
+        if (config.extended().reducedMotion()) {
+            hoverScale.snap(1);
+            pressScale.snap(1);
+            translationX.snap(0);
+            translationY.snap(0);
+            toggle.snap(0);
+            toggleAttackRemaining = 0;
+            triggeredToggle = false;
+            pressing = false;
+            visualX = visualY = 0;
+            shine = 1;
+            wasHovered = hovered;
+            return;
+        }
         if (hovered && !wasHovered && options.shineOpacity() > 0) {
             shine = 0;
         } else if (shine < 1) {
@@ -72,8 +88,6 @@ public final class ButtonMotion {
         step(hoverScale, hovered ? 1 + (options.hoverScale() - 1) * strength : 1, delta,
                 frequency * (hovered ? 1 : 0.82), damping);
         advancePress(config, mouseDown, now, delta, frequency, damping);
-        step(highlight, hovered ? options.highlightOpacity() * strength : 0, delta, frequency, 1);
-        step(focus, focused ? options.focusOpacity() * strength : 0, delta, frequency, 1);
         advanceToggle(delta, frequency);
 
         double magnetism = hovered ? options.magnetism() * strength : 0;

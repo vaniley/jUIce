@@ -52,7 +52,7 @@ abstract class AbstractSliderButtonMixin {
         boolean debug = config.debug() && (widget.isHovered() || focused || held);
         boolean endpoint = value <= 0 || value >= 1;
         if (juice$motion == null) {
-            boolean settle = config.sliders().settle() && !endpoint && x != previousX && Math.abs(x - previousX) <= 2;
+            boolean settle = !config.extended().reducedMotion() && config.sliders().settle() && !endpoint && x != previousX && Math.abs(x - previousX) <= 2;
             if (!held && !hovered && !focused && !settle && !debug) {
                 original.call(graphics, pipeline, sprite, x, y, width, height, color);
                 return;
@@ -62,8 +62,8 @@ abstract class AbstractSliderButtonMixin {
         long start = System.nanoTime();
         juice$motion.advance(config, x, endpoint, held, hovered || focused, start);
         long elapsed = debug ? System.nanoTime() - start : 0;
-        float hoverScale = (float) (1 + (config.sliders().hoverScale() - 1) * config.intensity()
-                * juice$motion.highlight());
+        float hoverScale = config.extended().reducedMotion() ? 1
+                : (float) (1 + (config.sliders().hoverScale() - 1) * config.intensity() * juice$motion.highlight());
         float stretch = juice$motion.stretch();
         float offset = juice$motion.offset();
         int tint = WidgetVisuals.white(config.sliders().highlightOpacity() * config.intensity() * widget.getAlpha()

@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.juicemod.client.config.ConfigManager;
 import dev.juicemod.client.config.JuiceConfig;
-import dev.juicemod.client.config.Preset;
 import dev.juicemod.client.list.ListScrollAccess;
 import dev.juicemod.client.list.ListScrollMotion;
 import dev.juicemod.client.widget.WidgetVisuals;
@@ -153,6 +152,6 @@ abstract class ListScrollMixin implements ListScrollAccess {
     @Unique
     private static boolean juice$smoothing(JuiceConfig config) {
         return config.enabled() && config.extended().lists() && config.intensity() >= 0.05
-                && config.preset() != Preset.REDUCED_MOTION && Minecraft.getInstance().isWindowActive();
+                && !config.extended().reducedMotion() && Minecraft.getInstance().isWindowActive();
     }
 }

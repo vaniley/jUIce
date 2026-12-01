@@ -9,7 +9,17 @@
     "OptionsScreenMixin",
     "AbstractButtonMixin",
     "AbstractSliderButtonMixin",
-    "CheckboxMixin"
+    "CheckboxMixin",
+    "GuiScreenTransitionMixin",
+    "ScreenTransitionMixin",
+    "EditBoxMixin",
+    "TooltipExtractorMixin",
+    "TooltipBackgroundMixin",
+    "TooltipTextMixin",
+    "ListScrollMixin",
+    "ListHighlightsMixin",
+    "HudMixin",
+    "ExperienceBarMixin"
   ],
   "injectors": {
     "defaultRequire": 1

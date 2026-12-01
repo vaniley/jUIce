@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.juicemod.client.config.ConfigManager;
 import dev.juicemod.client.config.JuiceConfig;
-import dev.juicemod.client.config.Preset;
 import dev.juicemod.client.tooltip.TooltipMotion;
 import dev.juicemod.client.tooltip.TooltipOpacity;
 import net.minecraft.client.Minecraft;
@@ -60,7 +59,7 @@ abstract class TooltipExtractorMixin implements TooltipOpacity {
             if (config.enabled() && config.extended().tooltips() && config.intensity() > 0 && client.isWindowActive()) {
                 juice$visible = true;
                 JUICE_TOOLTIP.sample(client.gui.screen(), width, height, System.nanoTime(), config.speed(),
-                        config.intensity(), config.preset() == Preset.REDUCED_MOTION);
+                        config.intensity(), config.extended().reducedMotion());
                 juice$tooltipOpacity = JUICE_TOOLTIP.opacity();
                 juice$tooltipScale = JUICE_TOOLTIP.scale();
                 juice$tooltipCenterX = x + width * 0.5f;

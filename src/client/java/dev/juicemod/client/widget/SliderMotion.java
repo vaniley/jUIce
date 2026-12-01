@@ -27,15 +27,20 @@ public final class SliderMotion {
             position.snap(x);
             delta = 1.5 * config.speed();
         }
-        if (!sliders.settle() || dragging || endpoint || Math.abs(position.value() - x) > 2) {
+        boolean reduceMotion = config.extended().reducedMotion();
+        if (reduceMotion || !sliders.settle() || dragging || endpoint || Math.abs(position.value() - x) > 2) {
             position.snap(x);
         } else {
             step(position, x, delta, frequency * 1.5, 1);
         }
         visualOffset = (float) (position.value() - x);
         step(hover, highlighted || dragging ? 1 : 0, delta, frequency, 1);
-        step(stretch, dragging ? sliders.dragStretch() * config.intensity() : 0, delta,
-                frequency * 1.4, config.dampingRatio());
+        if (reduceMotion) {
+            stretch.snap(0);
+        } else {
+            step(stretch, dragging ? sliders.dragStretch() * config.intensity() : 0, delta,
+                    frequency * 1.4, config.dampingRatio());
+        }
     }
 
     public float offset() { return visualOffset; }

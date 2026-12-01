@@ -112,7 +112,7 @@ abstract class AbstractButtonMixin {
         float opacity = widget.getAlpha();
         WidgetVisuals.buttonFace(graphics, widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight(),
                 juice$motion.highlight() * opacity, juice$motion.focus() * opacity, juice$motion.shine(),
-                config.buttons().shineOpacity() * config.intensity() * opacity);
+                config.extended().reducedMotion() ? 0 : config.buttons().shineOpacity() * config.intensity() * opacity);
     }
 
     @Inject(method = "onClick", at = @At("HEAD"))
@@ -130,7 +130,7 @@ abstract class AbstractButtonMixin {
     private void juice$press(boolean mouse) {
         JuiceConfig config = ConfigManager.current();
         if (!config.enabled() || !config.buttons().enabled() || config.intensity() == 0
-                || config.buttons().pressScale() == 1) {
+                || config.extended().reducedMotion() || config.buttons().pressScale() == 1) {
             return;
         }
         if (juice$motion == null) {
@@ -141,7 +141,7 @@ abstract class AbstractButtonMixin {
 
     @Unique
     private void juice$observeToggle(AbstractButton widget, JuiceConfig config) {
-        if (!config.buttons().togglePulse()) {
+        if (!config.buttons().togglePulse() || config.extended().reducedMotion()) {
             juice$hasToggleValue = false;
             juice$toggleValue = null;
             return;
