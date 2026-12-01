@@ -1,13 +1,14 @@
+import net.fabricmc.loom.task.prod.ClientProductionRunTask
 import org.gradle.api.tasks.bundling.AbstractArchiveTask
 
 plugins {
     id("net.fabricmc.fabric-loom") version "1.19.6"
 }
 
-val minecraftVersion: String by project
-val loaderVersion: String by project
-val modMenuVersion: String by project
-val modVersion: String by project
+val minecraftVersion = providers.gradleProperty("minecraftVersion").get()
+val loaderVersion = providers.gradleProperty("loaderVersion").get()
+val modMenuVersion = providers.gradleProperty("modMenuVersion").get()
+val modVersion = providers.gradleProperty("modVersion").get()
 version = modVersion
 group = "dev.juicemod"
 
@@ -31,6 +32,11 @@ loom {
 dependencies {
     minecraft("com.mojang:minecraft:$minecraftVersion")
     implementation("net.fabricmc:fabric-loader:$loaderVersion")
+    val resourceLoader = "net.fabricmc.fabric-api:fabric-resource-loader-v1:3.1.2+5d24f3835d"
+    val fabricBase = "net.fabricmc.fabric-api:fabric-api-base:2.1.0+83db0abb5d"
+    runtimeOnly(resourceLoader)
+    include(resourceLoader)
+    include(fabricBase)
     implementation(project(":animation-core"))
     include(project(":animation-core"))
     compileOnly("com.google.code.gson:gson:2.14.0")
@@ -67,3 +73,20 @@ tasks.processResources {
 }
 
 tasks.jar { from("LICENSE") }
+
+val smokeArtifacts = layout.buildDirectory.dir("smoke-artifacts")
+val stageSmokeArtifact = tasks.register<Sync>("stageSmokeArtifact") {
+    from(tasks.jar)
+    into(smokeArtifacts)
+}
+
+tasks.register<ClientProductionRunTask>("smokeClient") {
+    dependsOn(stageSmokeArtifact)
+    group = "verification"
+    description = "Launch the packaged jUIce JAR in an isolated Fabric client."
+    mods.from(tasks.jar.flatMap { jar -> smokeArtifacts.map { it.file(jar.archiveFileName.get()) } })
+    runDir.set(layout.buildDirectory.dir("smoke-client"))
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+    jvmArgs.add("--enable-native-access=ALL-UNNAMED")
+    programArgs.addAll("--width", "960", "--height", "540")
+}
