@@ -47,7 +47,7 @@ public final class ButtonMotion {
         double strength = config.intensity();
         double frequency = config.springFrequency();
         double damping = config.dampingRatio();
-        if (elapsed > 1) {
+        if (elapsed > 1.5) {
             hoverScale.snap(1);
             pressScale.snap(1);
             translationX.snap(0);
@@ -57,7 +57,7 @@ public final class ButtonMotion {
             toggle.snap(0);
             toggleAttackRemaining = 0;
             shine = 1;
-            delta = 0;
+            delta = 1.5 * config.speed();
             if ((now - pressStart) * 1e-9 > 1) {
                 pressing = false;
             }

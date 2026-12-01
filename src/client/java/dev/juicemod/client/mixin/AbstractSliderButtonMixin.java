@@ -49,10 +49,11 @@ abstract class AbstractSliderButtonMixin {
         juice$lastX = x;
         juice$lastWidth = widget.getWidth();
         juice$hasPosition = true;
+        boolean debug = config.debug() && (widget.isHovered() || focused || held);
         boolean endpoint = value <= 0 || value >= 1;
         if (juice$motion == null) {
             boolean settle = config.sliders().settle() && !endpoint && x != previousX && Math.abs(x - previousX) <= 2;
-            if (!held && !hovered && !focused && !settle && !config.debug()) {
+            if (!held && !hovered && !focused && !settle && !debug) {
                 original.call(graphics, pipeline, sprite, x, y, width, height, color);
                 return;
             }
@@ -60,14 +61,14 @@ abstract class AbstractSliderButtonMixin {
         }
         long start = System.nanoTime();
         juice$motion.advance(config, x, endpoint, held, hovered || focused, start);
-        long elapsed = config.debug() ? System.nanoTime() - start : 0;
+        long elapsed = debug ? System.nanoTime() - start : 0;
         float hoverScale = (float) (1 + (config.sliders().hoverScale() - 1) * config.intensity()
                 * juice$motion.highlight());
         float stretch = juice$motion.stretch();
         float offset = juice$motion.offset();
         int tint = WidgetVisuals.white(config.sliders().highlightOpacity() * config.intensity() * widget.getAlpha()
                 * juice$motion.highlight());
-        if (hoverScale == 1 && stretch == 0 && offset == 0 && tint == 0 && !config.debug()) {
+        if (hoverScale == 1 && stretch == 0 && offset == 0 && tint == 0 && !debug) {
             original.call(graphics, pipeline, sprite, x, y, width, height, color);
             return;
         }
@@ -81,13 +82,13 @@ abstract class AbstractSliderButtonMixin {
             if (tint != 0 && width > 2 && height > 2) {
                 graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, tint);
             }
-            if (config.debug()) {
+            if (debug) {
                 WidgetVisuals.border(graphics, x, y, width, height, 0xFF76D7DE);
             }
         } finally {
             pose.popMatrix();
         }
-        if (config.debug()) {
+        if (debug) {
             WidgetVisuals.debug(graphics, x, y, width, height, x + offset, x, juice$motion.velocity(), elapsed);
         }
     }

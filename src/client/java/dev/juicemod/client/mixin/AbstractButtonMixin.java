@@ -58,11 +58,12 @@ abstract class AbstractButtonMixin {
         long start = System.nanoTime();
         juice$motion.advance(widget, config, mouseX, mouseY, hovered, focused, client.mouseHandler.isLeftPressed(),
                 start);
-        long elapsed = config.debug() ? System.nanoTime() - start : 0;
+        boolean debug = config.debug() && (hovered || focused);
+        long elapsed = debug ? System.nanoTime() - start : 0;
         float scale = juice$motion.scale(config.buttons().togglePulse() ? config.intensity() : 0);
         float x = juice$motion.x();
         float y = juice$motion.y();
-        if (scale == 1 && x == 0 && y == 0 && !config.debug()) {
+        if (scale == 1 && x == 0 && y == 0 && !debug) {
             original.call(widget, graphics, mouseX, mouseY, gameDelta);
             return;
         }
@@ -72,14 +73,14 @@ abstract class AbstractButtonMixin {
             float centerY = widget.getY() + widget.getHeight() * 0.5f;
             pose.translate(centerX + x, centerY + y).scale(scale).translate(-centerX, -centerY);
             original.call(widget, graphics, mouseX, mouseY, gameDelta);
-            if (config.debug()) {
+            if (debug) {
                 WidgetVisuals.border(graphics, widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight(),
                         0xFF76D7DE);
             }
         } finally {
             pose.popMatrix();
         }
-        if (config.debug()) {
+        if (debug) {
             WidgetVisuals.debug(graphics, widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight(), scale,
                     juice$motion.targetScale(), juice$motion.velocity(), elapsed);
         }

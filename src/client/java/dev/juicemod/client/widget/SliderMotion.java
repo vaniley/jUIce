@@ -21,11 +21,11 @@ public final class SliderMotion {
         double delta = elapsed * config.speed();
         double frequency = config.springFrequency();
         JuiceConfig.Sliders sliders = config.sliders();
-        if (elapsed > 1) {
+        if (elapsed > 1.5) {
             hover.snap(0);
             stretch.snap(0);
             position.snap(x);
-            delta = 0;
+            delta = 1.5 * config.speed();
         }
         if (!sliders.settle() || dragging || endpoint || Math.abs(position.value() - x) > 2) {
             position.snap(x);
