@@ -37,10 +37,17 @@ public enum ConfigOption {
     ITEM_PICKUP(Group.INVENTORY, "pickup", c -> c.inventory().pickup()),
     ITEM_PLACEMENT(Group.INVENTORY, "placement", c -> c.inventory().placement()),
     ITEM_STACK_PULSE(Group.INVENTORY, "stackPulse", c -> c.inventory().stackPulse()),
-    ITEM_DURABILITY(Group.INVENTORY, "durability", c -> c.inventory().durability());
+    ITEM_DURABILITY(Group.INVENTORY, "durability", c -> c.inventory().durability()),
+
+    TOOLTIPS_ENABLED(Group.EXTENDED, "tooltips", c -> c.extended().tooltips()),
+    LISTS_ENABLED(Group.EXTENDED, "lists", c -> c.extended().lists()),
+    TEXT_FIELDS_ENABLED(Group.EXTENDED, "textFields", c -> c.extended().textFields()),
+    TRANSITIONS_ENABLED(Group.EXTENDED, "transitions", c -> c.extended().transitions()),
+    HUD_ENABLED(Group.EXTENDED, "hud", c -> c.extended().hud()),
+    STAGGER_ENABLED(Group.EXTENDED, "stagger", c -> c.extended().stagger());
 
     public enum Group {
-        GENERAL("general"), BUTTONS("buttons"), SLIDERS("sliders"), INVENTORY("inventory");
+        GENERAL("general"), BUTTONS("buttons"), SLIDERS("sliders"), INVENTORY("inventory"), EXTENDED("extended");
 
         private final String key;
 

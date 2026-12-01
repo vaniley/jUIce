@@ -1,6 +1,7 @@
 package dev.juicemod.client.config;
 
 import dev.juicemod.client.config.JuiceConfig.Buttons;
+import dev.juicemod.client.config.JuiceConfig.Extended;
 import dev.juicemod.client.config.JuiceConfig.Inventory;
 import dev.juicemod.client.config.JuiceConfig.Sliders;
 
@@ -39,7 +40,8 @@ public enum Preset {
 
     private JuiceConfig config(boolean enabled, boolean debug, double frequency, double damping,
                               Buttons buttons, Sliders sliders, Inventory inventory) {
+        boolean fullMotion = this != REDUCED_MOTION;
         return new JuiceConfig(JuiceConfig.VERSION, this, enabled, 1, 1, frequency, damping, debug, buttons,
-                sliders, inventory);
+                sliders, inventory, new Extended(true, fullMotion, true, fullMotion, true, false));
     }
 }

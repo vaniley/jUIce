@@ -27,9 +27,11 @@ class ConfigTest {
         }
         JuiceConfig custom = ConfigCodec.update(JuiceConfig.defaults(), ConfigOption.BUTTON_MAGNETISM, 1.75);
         custom = ConfigCodec.update(custom, ConfigOption.ITEM_PICKUP, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.TEXT_FIELDS_ENABLED, 0);
         assertEquals(Preset.CUSTOM, custom.preset());
         assertEquals(1.75, custom.buttons().magnetism());
         assertFalse(custom.inventory().pickup());
+        assertFalse(custom.extended().textFields());
         assertEquals(custom, roundTrip(custom));
     }
 
@@ -60,6 +62,12 @@ class ConfigTest {
         assertFalse(reduced.inventory().pickup());
         assertFalse(reduced.inventory().placement());
         assertFalse(reduced.inventory().stackPulse());
+        assertTrue(reduced.extended().tooltips());
+        assertFalse(reduced.extended().lists());
+        assertTrue(reduced.extended().textFields());
+        assertFalse(reduced.extended().transitions());
+        assertTrue(reduced.extended().hud());
+        assertFalse(reduced.extended().stagger());
     }
 
     @Test
@@ -94,13 +102,26 @@ class ConfigTest {
     }
 
     @Test
+    void upgradesV1AndRetainsPresetDefaultsForNewEffects() {
+        JuiceConfig result = read("""
+                {"version":1,"preset":"REDUCED_MOTION","buttons":{"enabled":false},
+                 "inventory":{"placement":true}}
+                """);
+        assertEquals(2, result.version());
+        assertFalse(result.buttons().enabled());
+        assertTrue(result.inventory().placement());
+        assertEquals(JuiceConfig.defaults().select(Preset.REDUCED_MOTION).extended(), result.extended());
+        assertEquals(result, roundTrip(result));
+    }
+
+    @Test
     void rejectsMalformedDocumentsAndInvalidVersions() {
         assertThrows(JsonParseException.class, () -> read("null"));
         assertThrows(JsonParseException.class, () -> read("{version:1}"));
         assertThrows(JsonParseException.class, () -> read("{\"version\":-1}"));
         assertThrows(JsonParseException.class, () -> read("{\"version\":1.25}"));
         assertThrows(JsonParseException.class, () -> read("{\"version\":\"1\"}"));
-        assertThrows(ConfigCodec.UnsupportedVersionException.class, () -> read("{\"version\":2}"));
+        assertThrows(ConfigCodec.UnsupportedVersionException.class, () -> read("{\"version\":3}"));
         assertThrows(ConfigCodec.UnsupportedVersionException.class, () -> read("{\"version\":1e1000}"));
     }
 
@@ -123,7 +144,7 @@ class ConfigTest {
     @Test
     void refusesToOverwriteAFutureFormat() throws IOException {
         Path path = directory.resolve("juice.json");
-        String future = "{\"version\":2,\"futureProperty\":42}";
+        String future = "{\"version\":3,\"futureProperty\":42}";
         Files.writeString(path, future);
         ConfigFile file = new ConfigFile(path);
         assertThrows(ConfigCodec.UnsupportedVersionException.class, () -> file.write(JuiceConfig.defaults()));

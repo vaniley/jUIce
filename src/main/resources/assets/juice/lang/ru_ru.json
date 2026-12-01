@@ -3,7 +3,8 @@
   "juice.config.group.general": "Общие",
   "juice.config.group.buttons": "Кнопки",
   "juice.config.group.sliders": "Ползунки",
-  "juice.config.group.inventory": "Инвентарь",
+  "juice.config.group.inventory": "Слоты",
+  "juice.config.group.extended": "Ещё",
   "juice.config.preset": "Пресет",
   "juice.config.preset.subtle": "Деликатный",
   "juice.config.preset.smooth": "Плавный",
@@ -17,6 +18,7 @@
   "juice.config.preview.pressed": "Нажато!",
   "juice.config.preview.slider": "Ползунок",
   "juice.config.preview.item": "Пробная стопка предметов",
+  "juice.config.preview.text": "Пробное текстовое поле",
   "juice.config.saving": "Сохранение…",
   "juice.config.error.save": "Настройки не сохранены. Повторите или отмените.",
   "juice.config.error.newer_version": "Файл использует более новый формат jUIce.",
@@ -53,5 +55,11 @@
   "juice.config.option.inventory.pickup": "Отклик при поднятии",
   "juice.config.option.inventory.placement": "Отклик при помещении",
   "juice.config.option.inventory.stackPulse": "Отклик на размер стопки",
-  "juice.config.option.inventory.durability": "Плавная прочность"
+  "juice.config.option.inventory.durability": "Плавная прочность",
+  "juice.config.option.extended.tooltips": "Анимация подсказок",
+  "juice.config.option.extended.lists": "Анимация списков",
+  "juice.config.option.extended.textFields": "Анимация полей",
+  "juice.config.option.extended.transitions": "Переходы экранов",
+  "juice.config.option.extended.hud": "Анимация HUD",
+  "juice.config.option.extended.stagger": "Появление по очереди"
 }

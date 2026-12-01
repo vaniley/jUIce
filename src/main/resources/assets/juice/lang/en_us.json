@@ -4,6 +4,7 @@
   "juice.config.group.buttons": "Buttons",
   "juice.config.group.sliders": "Sliders",
   "juice.config.group.inventory": "Inventory",
+  "juice.config.group.extended": "More",
   "juice.config.preset": "Preset",
   "juice.config.preset.subtle": "Subtle",
   "juice.config.preset.smooth": "Smooth",
@@ -17,6 +18,7 @@
   "juice.config.preview.pressed": "Pressed!",
   "juice.config.preview.slider": "Try Slider",
   "juice.config.preview.item": "Try Item Stack",
+  "juice.config.preview.text": "Try Text Field",
   "juice.config.saving": "Saving…",
   "juice.config.error.save": "Could not save settings. Retry or cancel.",
   "juice.config.error.newer_version": "This file uses a newer jUIce format.",
@@ -53,5 +55,11 @@
   "juice.config.option.inventory.pickup": "Pickup Spring",
   "juice.config.option.inventory.placement": "Placement Pulse",
   "juice.config.option.inventory.stackPulse": "Stack Change Pulse",
-  "juice.config.option.inventory.durability": "Smooth Durability"
+  "juice.config.option.inventory.durability": "Smooth Durability",
+  "juice.config.option.extended.tooltips": "Tooltip Motion",
+  "juice.config.option.extended.lists": "List Motion",
+  "juice.config.option.extended.textFields": "Text Field Motion",
+  "juice.config.option.extended.transitions": "Screen Transitions",
+  "juice.config.option.extended.hud": "HUD Motion",
+  "juice.config.option.extended.stagger": "Stagger Widgets"
 }

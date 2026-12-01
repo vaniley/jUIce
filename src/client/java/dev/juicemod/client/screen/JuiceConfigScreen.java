@@ -15,6 +15,7 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -29,12 +30,14 @@ public final class JuiceConfigScreen extends Screen {
     private static final Component PREVIEW_BUTTON = Component.translatable("juice.config.preview.button");
     private static final Component PREVIEW_PRESSED = Component.translatable("juice.config.preview.pressed");
     private static final Component PREVIEW_SLIDER = Component.translatable("juice.config.preview.slider");
+    private static final Group[] SECTIONS = Group.values();
 
     private final Screen parent;
     private JuiceConfig initial;
     private Group group = Group.GENERAL;
     private CycleButton<Preset> presetButton;
     private ItemPreview itemPreview;
+    private EditBox textPreview;
     private NumberFormat decimals;
     private CompletableFuture<ConfigManager.SaveResult> saving;
     private Component status;
@@ -69,13 +72,13 @@ public final class JuiceConfigScreen extends Screen {
         int contentWidth = Math.min(308, width - 12);
         int left = (width - contentWidth) / 2;
         int halfWidth = (contentWidth - 8) / 2;
-        int tabWidth = (contentWidth - 12) / 4;
+        int tabWidth = (contentWidth - 4 * (SECTIONS.length - 1)) / SECTIONS.length;
         boolean compact = height < 224;
         int tabY = compact ? 17 : 25;
         int optionsY = compact ? 40 : 53;
         int rowHeight = compact ? 20 : 23;
         int i = 0;
-        for (Group section : Group.values()) {
+        for (Group section : SECTIONS) {
             Component label = Component.translatable("juice.config.group." + section.key());
             if (group == section) {
                 label = label.copy().withColor(ACCENT & 0x00ffffff);
@@ -117,6 +120,19 @@ public final class JuiceConfigScreen extends Screen {
             int y = optionsY + (i / 2 + (group == Group.GENERAL ? 1 : 0)) * rowHeight;
             addRenderableWidget(optionWidget(option, x, y, halfWidth));
             i++;
+        }
+        if (group == Group.EXTENDED) {
+            int y = optionsY + (i + 1) / 2 * rowHeight;
+            if (textPreview == null) {
+                Component label = Component.translatable("juice.config.preview.text");
+                textPreview = new EditBox(font, left, y, contentWidth, 20, label);
+                textPreview.setHint(label);
+            } else {
+                textPreview.setWidth(contentWidth);
+                textPreview.setPosition(left, y);
+                textPreview.active = true;
+            }
+            addRenderableWidget(textPreview);
         }
 
         previewY = Math.min(182, height - 58);

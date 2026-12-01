@@ -4,8 +4,8 @@ import java.util.Objects;
 
 public record JuiceConfig(int version, Preset preset, boolean enabled, double intensity, double speed,
                           double springFrequency, double dampingRatio, boolean debug, Buttons buttons,
-                          Sliders sliders, Inventory inventory) {
-    public static final int VERSION = 1;
+                          Sliders sliders, Inventory inventory, Extended extended) {
+    public static final int VERSION = 2;
 
     public JuiceConfig {
         version = VERSION;
@@ -13,6 +13,7 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
         Objects.requireNonNull(buttons, "buttons");
         Objects.requireNonNull(sliders, "sliders");
         Objects.requireNonNull(inventory, "inventory");
+        Objects.requireNonNull(extended, "extended");
         intensity = ConfigOption.INTENSITY.bound(intensity, 1);
         speed = ConfigOption.SPEED.bound(speed, 1);
         springFrequency = ConfigOption.SPRING_FREQUENCY.bound(springFrequency, 26);
@@ -29,7 +30,7 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
 
     JuiceConfig withPreset(Preset next) {
         return new JuiceConfig(VERSION, next, enabled, intensity, speed, springFrequency, dampingRatio, debug,
-                buttons, sliders, inventory);
+                buttons, sliders, inventory, extended);
     }
 
     public record Buttons(boolean enabled, double hoverScale, double pressScale, double magnetism,
@@ -64,5 +65,9 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
             tiltDegrees = ConfigOption.ITEM_TILT_DEGREES.bound(tiltDegrees, 3);
             slotOpacity = ConfigOption.ITEM_SLOT_OPACITY.bound(slotOpacity, 1);
         }
+    }
+
+    public record Extended(boolean tooltips, boolean lists, boolean textFields, boolean transitions, boolean hud,
+                           boolean stagger) {
     }
 }
