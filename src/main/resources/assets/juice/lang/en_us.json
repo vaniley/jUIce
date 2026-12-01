@@ -61,5 +61,6 @@
   "juice.config.option.extended.textFields": "Text Field Motion",
   "juice.config.option.extended.transitions": "Screen Transitions",
   "juice.config.option.extended.hud": "HUD Motion",
-  "juice.config.option.extended.stagger": "Stagger Widgets"
+  "juice.config.option.extended.stagger": "Stagger Widgets",
+  "juice.config.option.extended.reducedMotion": "Reduce Motion"
 }

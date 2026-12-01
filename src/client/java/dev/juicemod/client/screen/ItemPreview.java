@@ -42,26 +42,30 @@ final class ItemPreview extends AbstractWidget {
         JuiceConfig.Inventory options = config.inventory();
         Minecraft client = Minecraft.getInstance();
         boolean available = config.enabled() && options.enabled() && active && client.isWindowActive();
+        boolean spatial = available && !config.extended().reducedMotion();
         if (!available) {
             clock.reset();
+            highlight.snap(0);
+        }
+        if (!spatial) {
             scale.snap(1);
             dx.snap(0);
             dy.snap(0);
             angle.snap(0);
             pulse.snap(0);
-            highlight.snap(0);
         }
 
         double strength = available ? config.intensity() : 0;
         boolean keyboardFocus = isFocused() && client.getLastInputType().isKeyboard();
         double factor = isHovered() || keyboardFocus ? strength : 0;
+        double spatialFactor = spatial ? factor : 0;
         double relativeX = isHovered() ? Math.clamp((mouseX - (x + 10)) / 10.0, -1, 1) : 0;
         double relativeY = isHovered() ? Math.clamp((mouseY - (y + 10)) / 10.0, -1, 1) : 0;
-        double magnetism = factor * options.magnetism() / Math.max(1, Math.hypot(relativeX, relativeY));
-        scale.setTarget(1 + factor * (options.hoverScale() - 1));
+        double magnetism = spatialFactor * options.magnetism() / Math.max(1, Math.hypot(relativeX, relativeY));
+        scale.setTarget(1 + spatialFactor * (options.hoverScale() - 1));
         dx.setTarget(magnetism * relativeX);
         dy.setTarget(magnetism * relativeY);
-        angle.setTarget(factor * Math.toRadians(options.tiltDegrees() * relativeX));
+        angle.setTarget(spatialFactor * Math.toRadians(options.tiltDegrees() * relativeX));
         highlight.setTarget(Math.min(1, factor * options.slotOpacity()));
 
         double elapsed = available ? clock.step(System.nanoTime()) : 0;
@@ -110,7 +114,8 @@ final class ItemPreview extends AbstractWidget {
     private void changeStack() {
         doubled = !doubled;
         JuiceConfig config = ConfigManager.current();
-        if (config.enabled() && config.inventory().enabled() && config.inventory().stackPulse()) {
+        if (config.enabled() && config.inventory().enabled() && config.inventory().stackPulse()
+                && !config.extended().reducedMotion()) {
             pulse.snap(config.intensity() * 0.05);
             pulse.setTarget(0);
         }

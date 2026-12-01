@@ -42,6 +42,6 @@ public enum Preset {
                               Buttons buttons, Sliders sliders, Inventory inventory) {
         boolean fullMotion = this != REDUCED_MOTION;
         return new JuiceConfig(JuiceConfig.VERSION, this, enabled, 1, 1, frequency, damping, debug, buttons,
-                sliders, inventory, new Extended(true, fullMotion, true, fullMotion, true, false));
+                sliders, inventory, new Extended(true, fullMotion, true, fullMotion, true, false, !fullMotion));
     }
 }

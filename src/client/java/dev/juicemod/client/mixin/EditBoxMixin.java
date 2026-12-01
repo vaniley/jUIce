@@ -80,7 +80,7 @@ abstract class EditBoxMixin {
     private int juice$caretColor(int color) {
         JuiceConfig config = ConfigManager.current();
         EditBox field = (EditBox) (Object) this;
-        if (preeditOverlay != null || !juice$animate(config, field)) {
+        if (preeditOverlay != null || config.extended().reducedMotion() || !juice$animate(config, field)) {
             return color;
         }
         return TextFieldMotion.caretColor(config, color, Util.getMillis() - focusedTime);

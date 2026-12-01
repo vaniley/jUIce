@@ -73,7 +73,7 @@ public final class JuiceConfigScreen extends Screen {
         int left = (width - contentWidth) / 2;
         int halfWidth = (contentWidth - 8) / 2;
         int tabWidth = (contentWidth - 4 * (SECTIONS.length - 1)) / SECTIONS.length;
-        boolean compact = height < 224;
+        boolean compact = height < 236;
         int tabY = compact ? 17 : 25;
         int optionsY = compact ? 40 : 53;
         int rowHeight = compact ? 20 : 23;
@@ -209,7 +209,7 @@ public final class JuiceConfigScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        graphics.centeredText(font, title, width / 2, height < 224 ? 4 : 9, ACCENT);
+        graphics.centeredText(font, title, width / 2, height < 236 ? 4 : 9, ACCENT);
         if (height >= 212) {
             graphics.centeredText(font, PREVIEW, width / 2, previewY - 12, TEXT_COLOR);
         }

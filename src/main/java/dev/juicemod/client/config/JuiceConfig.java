@@ -68,6 +68,6 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
     }
 
     public record Extended(boolean tooltips, boolean lists, boolean textFields, boolean transitions, boolean hud,
-                           boolean stagger) {
+                           boolean stagger, boolean reducedMotion) {
     }
 }

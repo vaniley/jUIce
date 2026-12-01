@@ -44,7 +44,8 @@ public enum ConfigOption {
     TEXT_FIELDS_ENABLED(Group.EXTENDED, "textFields", c -> c.extended().textFields()),
     TRANSITIONS_ENABLED(Group.EXTENDED, "transitions", c -> c.extended().transitions()),
     HUD_ENABLED(Group.EXTENDED, "hud", c -> c.extended().hud()),
-    STAGGER_ENABLED(Group.EXTENDED, "stagger", c -> c.extended().stagger());
+    STAGGER_ENABLED(Group.EXTENDED, "stagger", c -> c.extended().stagger()),
+    REDUCED_MOTION(Group.EXTENDED, "reducedMotion", c -> c.extended().reducedMotion());
 
     public enum Group {
         GENERAL("general"), BUTTONS("buttons"), SLIDERS("sliders"), INVENTORY("inventory"), EXTENDED("extended");

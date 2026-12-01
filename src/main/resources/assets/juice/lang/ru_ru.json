@@ -61,5 +61,6 @@
   "juice.config.option.extended.textFields": "Анимация полей",
   "juice.config.option.extended.transitions": "Переходы экранов",
   "juice.config.option.extended.hud": "Анимация HUD",
-  "juice.config.option.extended.stagger": "Появление по очереди"
+  "juice.config.option.extended.stagger": "Появление по очереди",
+  "juice.config.option.extended.reducedMotion": "Меньше движения"
 }

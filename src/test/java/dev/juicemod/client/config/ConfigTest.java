@@ -68,6 +68,7 @@ class ConfigTest {
         assertFalse(reduced.extended().transitions());
         assertTrue(reduced.extended().hud());
         assertFalse(reduced.extended().stagger());
+        assertTrue(reduced.extended().reducedMotion());
     }
 
     @Test
@@ -112,6 +113,24 @@ class ConfigTest {
         assertTrue(result.inventory().placement());
         assertEquals(JuiceConfig.defaults().select(Preset.REDUCED_MOTION).extended(), result.extended());
         assertEquals(result, roundTrip(result));
+    }
+
+    @Test
+    void retainsReducedMotionWhenEditingLegacyProfilesAndSavingCustom() {
+        for (int version : new int[]{1, 2}) {
+            JuiceConfig legacy = read("{\"version\":" + version + ",\"preset\":\"REDUCED_MOTION\"}");
+            assertTrue(legacy.extended().reducedMotion());
+            assertTrue(legacy.select(Preset.CUSTOM).extended().reducedMotion());
+            JuiceConfig adjusted = ConfigCodec.update(legacy, ConfigOption.SPEED, 1.2);
+            assertEquals(Preset.CUSTOM, adjusted.preset());
+            assertTrue(roundTrip(adjusted).extended().reducedMotion());
+            assertFalse(roundTrip(ConfigCodec.update(adjusted, ConfigOption.REDUCED_MOTION, 0))
+                    .extended().reducedMotion());
+        }
+        JuiceConfig enabled = ConfigCodec.update(JuiceConfig.defaults(), ConfigOption.REDUCED_MOTION, 1);
+        assertEquals(Preset.CUSTOM, enabled.preset());
+        assertTrue(roundTrip(enabled).extended().reducedMotion());
+        assertFalse(enabled.select(Preset.JUICY).extended().reducedMotion());
     }
 
     @Test
