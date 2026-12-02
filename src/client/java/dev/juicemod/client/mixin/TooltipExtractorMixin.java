@@ -1,15 +1,18 @@
 package dev.juicemod.client.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.juicemod.client.config.ConfigManager;
 import dev.juicemod.client.config.JuiceConfig;
 import dev.juicemod.client.tooltip.TooltipMotion;
 import dev.juicemod.client.tooltip.TooltipOpacity;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2fStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,8 +28,6 @@ abstract class TooltipExtractorMixin implements TooltipOpacity {
     @Unique private boolean juice$visible;
     @Unique private double juice$tooltipOpacity = 1;
     @Unique private float juice$tooltipScale = 1;
-    @Unique private float juice$tooltipCenterX;
-    @Unique private float juice$tooltipCenterY;
 
     @WrapOperation(method = "extractDeferredElements", at = @At(value = "INVOKE",
             target = "Ljava/lang/Runnable;run()V"))
@@ -49,70 +50,52 @@ abstract class TooltipExtractorMixin implements TooltipOpacity {
         juice$visible = false;
     }
 
+    @WrapMethod(method = "tooltip")
+    private void juice$wrapTooltip(Font font, List<ClientTooltipComponent> components, int x, int y,
+                                   ClientTooltipPositioner positioner, Identifier style, boolean focused,
+                                   Operation<Void> original) {
+        if (!juice$deferred) {
+            original.call(font, components, x, y, positioner, style, focused);
+            return;
+        }
+        boolean previousDeferred = juice$deferred;
+        double previousOpacity = juice$tooltipOpacity;
+        float previousScale = juice$tooltipScale;
+        Matrix3x2fStack pose = ((GuiGraphicsExtractor) (Object) this).pose().pushMatrix();
+        try {
+            original.call(font, components, x, y, positioner, style, focused);
+        } finally {
+            pose.popMatrix();
+            juice$deferred = previousDeferred;
+            juice$tooltipOpacity = previousOpacity;
+            juice$tooltipScale = previousScale;
+        }
+    }
+
     @WrapOperation(method = "tooltip", at = @At(value = "INVOKE", target =
             "Lnet/minecraft/client/gui/screens/inventory/tooltip/TooltipRenderUtil;extractTooltipBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILnet/minecraft/resources/Identifier;)V"))
     private void juice$tooltipPresentation(GuiGraphicsExtractor graphics, int x, int y, int width, int height,
                                            Identifier style, Operation<Void> original) {
         if (juice$deferred) {
+            juice$deferred = false;
             JuiceConfig config = ConfigManager.current();
             Minecraft client = Minecraft.getInstance();
             if (config.enabled() && config.extended().tooltips() && config.intensity() > 0 && client.isWindowActive()) {
                 juice$visible = true;
                 JUICE_TOOLTIP.sample(client.gui.screen(), width, height, System.nanoTime(), config.speed(),
-                        config.intensity(), config.extended().reducedMotion());
+                        config.intensity(), config.extended().reducedMotion(), config.extended().tooltipScale(),
+                        config.extended().tooltipFade());
                 juice$tooltipOpacity = JUICE_TOOLTIP.opacity();
                 juice$tooltipScale = JUICE_TOOLTIP.scale();
-                juice$tooltipCenterX = x + width * 0.5f;
-                juice$tooltipCenterY = y + height * 0.5f;
+                if (juice$tooltipScale != 1) {
+                    float centerX = x + width * 0.5f;
+                    float centerY = y + height * 0.5f;
+                    graphics.pose().translate(centerX, centerY).scale(juice$tooltipScale)
+                            .translate(-centerX, -centerY);
+                }
             }
         }
-        Matrix3x2fStack pose = juice$pushTooltipPose(graphics);
-        try {
-            original.call(graphics, x, y, width, height, style);
-        } finally {
-            if (pose != null) {
-                pose.popMatrix();
-            }
-        }
-    }
-
-    @WrapOperation(method = "tooltip", at = @At(value = "INVOKE", target =
-            "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipComponent;extractText(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;II)V"))
-    private void juice$tooltipText(ClientTooltipComponent component, GuiGraphicsExtractor graphics, Font font,
-                                   int x, int y, Operation<Void> original) {
-        Matrix3x2fStack pose = juice$pushTooltipPose(graphics);
-        try {
-            original.call(component, graphics, font, x, y);
-        } finally {
-            if (pose != null) {
-                pose.popMatrix();
-            }
-        }
-    }
-
-    @WrapOperation(method = "tooltip", at = @At(value = "INVOKE", target =
-            "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipComponent;extractImage(Lnet/minecraft/client/gui/Font;IIIILnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
-    private void juice$tooltipImage(ClientTooltipComponent component, Font font, int x, int y, int width, int height,
-                                    GuiGraphicsExtractor graphics, Operation<Void> original) {
-        Matrix3x2fStack pose = juice$pushTooltipPose(graphics);
-        try {
-            original.call(component, font, x, y, width, height, graphics);
-        } finally {
-            if (pose != null) {
-                pose.popMatrix();
-            }
-        }
-    }
-
-    @Unique
-    private Matrix3x2fStack juice$pushTooltipPose(GuiGraphicsExtractor graphics) {
-        if (juice$tooltipScale == 1) {
-            return null;
-        }
-        Matrix3x2fStack pose = graphics.pose().pushMatrix();
-        pose.translate(juice$tooltipCenterX, juice$tooltipCenterY).scale(juice$tooltipScale)
-                .translate(-juice$tooltipCenterX, -juice$tooltipCenterY);
-        return pose;
+        original.call(graphics, x, y, width, height, style);
     }
 
     @Override

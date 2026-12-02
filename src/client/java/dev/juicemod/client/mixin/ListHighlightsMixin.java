@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.layouts.LayoutElement;
+import org.joml.Matrix3x2fStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -31,12 +32,31 @@ abstract class ListHighlightsMixin {
         juice$pendingHighlight = true;
     }
 
+    @WrapOperation(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/client/gui/components/AbstractSelectionList;extractListItems(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"))
+    private void juice$overscroll(AbstractSelectionList<?> list, GuiGraphicsExtractor graphics, int mouseX,
+                                  int mouseY, float delta, Operation<Void> original) {
+        float offset = ((ListScrollAccess) this).juice$overscrollOffset();
+        if (offset == 0) {
+            original.call(list, graphics, mouseX, mouseY, delta);
+            return;
+        }
+        Matrix3x2fStack pose = graphics.pose().pushMatrix();
+        try {
+            pose.translate(0, -offset);
+            original.call(list, graphics, mouseX, mouseY, delta);
+        } finally {
+            pose.popMatrix();
+        }
+    }
+
     @Inject(method = "extractWidgetRenderState", at = @At("RETURN"))
     private void juice$clearUnrenderedHighlight(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta,
                                                 CallbackInfo callback) {
-        if (juice$pendingHighlight) {
-            juice$highlight = null;
+        if (juice$pendingHighlight && juice$highlight != null) {
+            juice$advanceHighlight(null);
         }
+        juice$pendingHighlight = false;
     }
 
     @Unique
@@ -53,7 +73,7 @@ abstract class ListHighlightsMixin {
             }
             juice$highlight = new ListHighlight();
         }
-        juice$highlightStrength = 0.055 * config.intensity();
+        juice$highlightStrength = config.extended().listHighlightOpacity() * config.intensity();
         juice$highlight.advance(hovered, System.nanoTime(), config.speed());
         if (juice$highlight.idle()) {
             juice$highlight = null;

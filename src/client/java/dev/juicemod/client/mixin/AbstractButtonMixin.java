@@ -59,11 +59,19 @@ abstract class AbstractButtonMixin {
         juice$motion.advance(widget, config, mouseX, mouseY, hovered, focused, client.mouseHandler.isLeftPressed(),
                 start);
         boolean debug = config.debug() && (hovered || focused);
+        if (!hovered && !focused && !debug && juice$motion.isAtRest()
+                && !juice$motion.isShineCoolingDown(start, config.buttons())) {
+            juice$motion = null;
+            original.call(widget, graphics, mouseX, mouseY, gameDelta);
+            return;
+        }
         long elapsed = debug ? System.nanoTime() - start : 0;
-        float scale = juice$motion.scale(config.buttons().togglePulse() ? config.intensity() : 0);
+        double toggleStrength = config.buttons().togglePulse() ? config.intensity() : 0;
+        float scaleX = juice$motion.scaleX(toggleStrength);
+        float scaleY = juice$motion.scaleY(toggleStrength);
         float x = juice$motion.x();
         float y = juice$motion.y();
-        if (scale == 1 && x == 0 && y == 0 && !debug) {
+        if (scaleX == 1 && scaleY == 1 && x == 0 && y == 0 && !debug) {
             original.call(widget, graphics, mouseX, mouseY, gameDelta);
             return;
         }
@@ -71,7 +79,7 @@ abstract class AbstractButtonMixin {
         try {
             float centerX = widget.getX() + widget.getWidth() * 0.5f;
             float centerY = widget.getY() + widget.getHeight() * 0.5f;
-            pose.translate(centerX + x, centerY + y).scale(scale).translate(-centerX, -centerY);
+            pose.translate(centerX + x, centerY + y).scale(scaleX, scaleY).translate(-centerX, -centerY);
             original.call(widget, graphics, mouseX, mouseY, gameDelta);
             if (debug) {
                 WidgetVisuals.border(graphics, widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight(),
@@ -81,7 +89,7 @@ abstract class AbstractButtonMixin {
             pose.popMatrix();
         }
         if (debug) {
-            WidgetVisuals.debug(graphics, widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight(), scale,
+            WidgetVisuals.debug(graphics, widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight(), scaleY,
                     juice$motion.targetScale(), juice$motion.velocity(), elapsed);
         }
     }
@@ -130,7 +138,8 @@ abstract class AbstractButtonMixin {
     private void juice$press(boolean mouse) {
         JuiceConfig config = ConfigManager.current();
         if (!config.enabled() || !config.buttons().enabled() || config.intensity() == 0
-                || config.extended().reducedMotion() || config.buttons().pressScale() == 1) {
+                || config.extended().reducedMotion()
+                || config.buttons().pressScale() == 1 && config.buttons().pressSink() == 0 && config.buttons().pressSquash() == 0) {
             return;
         }
         if (juice$motion == null) {

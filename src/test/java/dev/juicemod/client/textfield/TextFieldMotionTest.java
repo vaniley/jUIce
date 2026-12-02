@@ -3,6 +3,7 @@ package dev.juicemod.client.textfield;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import dev.juicemod.client.config.ConfigOption;
 import dev.juicemod.client.config.JuiceConfig;
 import org.junit.jupiter.api.Test;
 
@@ -32,5 +33,16 @@ class TextFieldMotionTest {
         assertEquals(active, motion.focus(CONFIG, false, 50_000_000));
         assertEquals(0, motion.focus(CONFIG, false, 2_000_000_000));
         assertTrue(motion.atRest());
+    }
+
+    @Test
+    void clampsExtremeFrequencyAndSpeed() {
+        JuiceConfig extreme = new JuiceConfig(JuiceConfig.VERSION, CONFIG.preset(), true, 0.01,
+                ConfigOption.SPEED.maximum(), ConfigOption.SPRING_FREQUENCY.maximum(), 1, false,
+                CONFIG.buttons(), CONFIG.sliders(), CONFIG.inventory(), CONFIG.extended());
+        TextFieldMotion motion = new TextFieldMotion();
+        motion.focus(extreme, true, 0);
+        float active = motion.focus(extreme, true, 16_000_000);
+        assertTrue(active > 0 && active <= 1);
     }
 }

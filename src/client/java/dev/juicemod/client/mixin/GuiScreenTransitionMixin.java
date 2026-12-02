@@ -5,6 +5,7 @@ import dev.juicemod.client.config.JuiceConfig;
 import dev.juicemod.client.screen.JuiceConfigScreen;
 import dev.juicemod.client.transition.ScreenArrival;
 import dev.juicemod.client.transition.ScreenArrivalTarget;
+import dev.juicemod.client.widget.SliderImpactPresentation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.PauseScreen;
@@ -13,6 +14,8 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
+import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
+import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
@@ -33,12 +36,14 @@ abstract class GuiScreenTransitionMixin {
         if (next == screen) {
             return;
         }
+        SliderImpactPresentation.cancel();
         if (screen != null) {
             ((ScreenArrivalTarget) screen).juice$setArrival(null);
         }
         if (!(next instanceof TitleScreen || next instanceof PauseScreen || next instanceof OptionsScreen
             || next instanceof OptionsSubScreen || next instanceof JoinMultiplayerScreen
-            || next instanceof SelectWorldScreen || next instanceof JuiceConfigScreen)) {
+            || next instanceof SelectWorldScreen || next instanceof CreateWorldScreen
+            || next instanceof PackSelectionScreen || next instanceof JuiceConfigScreen)) {
             return;
         }
         JuiceConfig config = ConfigManager.current();

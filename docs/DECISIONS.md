@@ -22,7 +22,7 @@ Observe recent carried and hovered stack changes for local feedback. Animate the
 
 ## 006 · Release and licensing
 
-Use MIT provisionally. Confirm the license, platform accounts, and project metadata before public release. CI builds artifacts without publishing them.
+jUIce uses GPL-3.0-only starting with alpha.3. CI builds artifacts for verification. Release uploads are performed separately.
 
 
 ## 007 · List wheel motion uses one scroll offset

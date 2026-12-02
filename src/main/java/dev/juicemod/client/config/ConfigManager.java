@@ -42,6 +42,10 @@ public final class ConfigManager {
         apply(ConfigCodec.update(current, option, value));
     }
 
+    public static void resetGroup(ConfigOption.Group group) {
+        apply(ConfigCodec.resetGroup(current, group));
+    }
+
     public static CompletableFuture<SaveResult> save() {
         JuiceConfig snapshot = current;
         ConfigFile destination = Objects.requireNonNull(file, "Configuration has not been initialized");

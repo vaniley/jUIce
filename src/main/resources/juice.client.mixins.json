@@ -19,7 +19,9 @@
     "ListScrollMixin",
     "ListHighlightsMixin",
     "HudMixin",
-    "ExperienceBarMixin"
+    "ExperienceBarMixin",
+    "SliderImpactScreenMixin",
+    "SliderImpactFocusMixin"
   ],
   "injectors": {
     "defaultRequire": 1

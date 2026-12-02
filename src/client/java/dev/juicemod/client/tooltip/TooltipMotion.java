@@ -18,6 +18,11 @@ public final class TooltipMotion {
 
     public void sample(Object screen, int width, int height, long now, double speed, double strength,
                        boolean reducedMotion) {
+        sample(screen, width, height, now, speed, strength, reducedMotion, 0.014, 0.22);
+    }
+
+    public void sample(Object screen, int width, int height, long now, double speed, double strength,
+                       boolean reducedMotion, double scaleDip, double fadeAmount) {
         Object previous = owner.get();
         if (previous != screen) {
             owner = new WeakReference<>(screen);
@@ -35,8 +40,8 @@ public final class TooltipMotion {
         this.width = width;
         this.height = height;
         double remaining = 1 - Easings.EASE_OUT.apply((now - started) * 1e-9 * speed / 0.125);
-        opacity = 1 - 0.22 * remaining * strength;
-        scale = reducedMotion ? 1 : (float) (1 - (0.014 * remaining + resizeAt(now, speed)) * strength);
+        opacity = Math.max(0.2, 1 - fadeAmount * remaining * strength);
+        scale = reducedMotion ? 1 : (float) Math.max(0.5, 1 - (scaleDip * remaining + resizeAt(now, speed)) * strength);
     }
 
     public void hide() {

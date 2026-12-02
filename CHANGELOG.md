@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.3
+
+- Add tunable button press springs, compression, and shine timing.
+- Add slider track emphasis, drag stretch, smoothing, and optional screen shake when fast drags reach the ends of the track.
+- Refine inventory item motion, tooltip rendering, list highlights, menu arrivals, and HUD feedback.
+- Group settings into scrollable sections with Basic and Advanced views, per-tab reset, and schema version 3 migration.
+- Package the new jUIce icon and adopt GPL-3.0-only.
+
 ## 0.1.0-alpha.2
 
 - Animate deferred vanilla tooltips with a brief fade and restrained scale.

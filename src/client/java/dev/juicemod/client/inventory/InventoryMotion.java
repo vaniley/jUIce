@@ -50,7 +50,7 @@ public final class InventoryMotion {
         double speed = config.springFrequency() * config.speed();
         pickup.advance(seconds, Math.min(1000, speed * 1.25), 0.85);
         boolean placing = sampledCarried && !quickCrafting && !wasQuickCrafting && carriedCount > 0
-            && (item == carriedItem && count < carriedCount || count == 0);
+            && (item != carriedItem || count < carriedCount);
         if (hovered != null && find(hovered) == null) {
             track(hovered);
         }
@@ -163,7 +163,7 @@ public final class InventoryMotion {
     }
 
     public float carriedScale() {
-        return (float) (1 - 0.05 * pickup.value() * config.intensity());
+        return (float) Math.clamp(1 + (config.inventory().pickupScale() - 1) * pickup.value() * config.intensity(), 0.35, 2.5);
     }
 
     public void reset() {
@@ -243,10 +243,10 @@ public final class InventoryMotion {
             }
             if (spatial && sampled && allowStackEffects && newItem != null) {
                 if (effects.placement() && placing == newItem && (entered || newCount > count)) {
-                    impact.snap(-0.055);
+                    impact.snap(effects.placementScale() - 1);
                     impact.setTarget(0);
                 } else if (effects.stackPulse() && !entered && count != newCount && impact.isAtRest()) {
-                    impact.snap(0.035);
+                    impact.snap(effects.stackPulseScale() - 1);
                     impact.setTarget(0);
                 }
             }
@@ -294,7 +294,7 @@ public final class InventoryMotion {
         }
 
         public float scale() {
-            return 1 + intensity * (hoverScale * (float) hover.value() + (float) impact.value());
+            return (float) Math.clamp(1 + intensity * (hoverScale * hover.value() + impact.value()), 0.35, 2.5);
         }
 
         public float dx() {
@@ -306,7 +306,7 @@ public final class InventoryMotion {
         }
 
         public float angle() {
-            return (float) x.value() * tilt * intensity;
+            return (float) Math.clamp(x.value() * tilt * intensity, -Math.PI / 3, Math.PI / 3);
         }
 
         public int barWidth(ItemStack stack) {

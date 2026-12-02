@@ -69,9 +69,9 @@ abstract class CheckboxMixin {
         Identifier empty = focused ? CHECKBOX_HIGHLIGHTED_SPRITE : CHECKBOX_SPRITE;
         Identifier checked = focused ? CHECKBOX_SELECTED_HIGHLIGHTED_SPRITE : CHECKBOX_SELECTED_SPRITE;
         original.call(graphics, pipeline, empty, x, y, width, height, color);
-        int overlay = WidgetVisuals.white(progress * widget.getAlpha());
-        if (overlay != 0) {
-            graphics.blitSprite(pipeline, checked, x, y, width, height, overlay);
+        int overlayAlpha = (int) Math.round((color >>> 24) * Math.clamp(progress, 0, 1));
+        if (overlayAlpha > 0) {
+            graphics.blitSprite(pipeline, checked, x, y, width, height, (overlayAlpha << 24) | (color & 0x00FFFFFF));
         }
     }
 }

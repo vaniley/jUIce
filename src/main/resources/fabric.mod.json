@@ -4,7 +4,12 @@
   "version": "${version}",
   "name": "jUIce",
   "description": "Give your Minecraft UI some juice.",
-  "license": "MIT",
+  "icon": "assets/juice/icon.png",
+  "license": "GPL-3.0-only",
+  "contact": {
+    "sources": "https://github.com/vaniley/jUIce",
+    "issues": "https://github.com/vaniley/jUIce/issues"
+  },
   "environment": "client",
   "entrypoints": {
     "client": ["dev.juicemod.client.JuiceClient"],

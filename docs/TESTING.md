@@ -38,3 +38,13 @@ The matrix above tracks remaining checks, including sustained frame-time compari
 - Loaded an alpha.1 configuration, changed a setting and verified that the file saved as schema 2 with the new flags. Automated checks cover Custom edits and reloads with Reduce Motion retained.
 - Used a separate local world to check the selected hotbar frame, XP gain, health, effect icons, and action-bar messages. X11 frame captures contained intermediate positions for the adjacent hotbar transition and XP fill. A separate Custom run with Reduce Motion moved directly to the new slot and XP values.
 - Passed 34 automated tests, covering the core, config migration, tooltip timing, list scroll state, and text field feedback.
+
+## Alpha.3 demo capture
+
+On 2026-12-02, the packaged alpha.3 JAR ran in an isolated Minecraft 26.3 profile with Fabric Loader 0.20.1 and Microsoft OpenJDK 25.0.1. The capture used a 960 × 540 Xvfb display, Mesa llvmpipe OpenGL, GUI scale 3 in Options, the vanilla resource pack, and no optional mods. The Bouncy preset was selected.
+
+- Recorded title-screen button hover and press, the transition to Options, FOV slider drag and settling at both limits, tooltip appearance on the world creation screen, and inventory hover, pickup, placement, and stack splitting.
+- Verified the WebP originals served by Modrinth retain their animation. Gallery thumbnails are static.
+- Recaptured all four demos with curved pointer paths and stronger magnetism, item tilt, and slider impact settings. Frame inspection showed the Options screen oscillate after the FOV handle reached its limit while the cursor stayed still.
+- Built the updated package and verified the icon path in `fabric.mod.json`, the matching PNG inside the JAR, and archive integrity.
+- Ran 50 tests with zero failures during the clean alpha.3 release build. Verified that the packaged license matches the repository's GPL-3.0 text.

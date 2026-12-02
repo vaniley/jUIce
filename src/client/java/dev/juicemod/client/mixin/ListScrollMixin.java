@@ -56,7 +56,7 @@ abstract class ListScrollMixin implements ListScrollAccess {
         if (starting) {
             juice$wheel = new ListScrollMotion(area.scrollAmount(), System.nanoTime());
         }
-        juice$wheel.add(distance, area.maxScrollAmount());
+        juice$wheel.add(distance, area.maxScrollAmount(), config.extended().listOverscroll() * config.intensity());
         if (starting) {
             double first = juice$wheel.prime();
             if (first != area.scrollAmount()) {
@@ -88,15 +88,26 @@ abstract class ListScrollMixin implements ListScrollAccess {
             return;
         }
         JuiceConfig config = ConfigManager.current();
+        AbstractScrollArea area = (AbstractScrollArea) (Object) this;
         if (!juice$smoothing(config) || scrolling) {
+            if (!scrolling) {
+                double target = juice$wheel.target(area.maxScrollAmount());
+                if (target != area.scrollAmount()) {
+                    juice$applying = true;
+                    try {
+                        area.setScrollAmount(target);
+                    } finally {
+                        juice$applying = false;
+                    }
+                }
+            }
             juice$wheel = null;
             return;
         }
-        AbstractScrollArea area = (AbstractScrollArea) (Object) this;
         double amount = juice$wheel.advance(area.maxScrollAmount(), System.nanoTime(), config.speed(),
-                config.springFrequency() / Math.sqrt(config.intensity()));
+                config.extended().listScrollFrequency() / Math.sqrt(config.intensity()));
         boolean atRest = juice$wheel.isAtRest();
-        if ((int) amount != (int) area.scrollAmount() || atRest && amount != area.scrollAmount()) {
+        if (Math.abs(amount - area.scrollAmount()) > 1e-4 || atRest && amount != area.scrollAmount()) {
             juice$applying = true;
             try {
                 area.setScrollAmount(amount);
@@ -107,6 +118,11 @@ abstract class ListScrollMixin implements ListScrollAccess {
         if (atRest) {
             juice$wheel = null;
         }
+    }
+
+    @Override
+    public float juice$overscrollOffset() {
+        return juice$wheel == null ? 0 : juice$wheel.overscrollOffset();
     }
 
     @Inject(method = "extractScrollbar", at = @At("RETURN"))

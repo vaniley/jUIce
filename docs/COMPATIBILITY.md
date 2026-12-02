@@ -25,6 +25,8 @@ These seams operate during GUI extraction. Minecraft submits the extracted rende
 
 ## Mod and resource pack checks
 
+The alpha.3 demo capture exercised vanilla menus and the player inventory on Linux/Xvfb with Mesa llvmpipe OpenGL and no optional mods. The [capture notes](TESTING.md#alpha3-demo-capture) list the tested interactions.
+
 The risk notes below are based on upstream source and published versions. Each mod combination needs a separate in-game check. Button sprites submitted by vanilla’s default background hook receive the face effects. Custom image buttons can use the scale and movement from the general button extraction hook.
 
 | Project | Overlap and checks |

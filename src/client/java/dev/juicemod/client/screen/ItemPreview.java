@@ -71,8 +71,8 @@ final class ItemPreview extends AbstractWidget {
         double elapsed = available ? clock.step(System.nanoTime()) : 0;
         double frequency = config.springFrequency() * config.speed();
         double damping = config.dampingRatio();
-        float magnification = (float) (scale.advance(elapsed, frequency, damping)
-                + pulse.advance(elapsed, frequency * 1.4, damping));
+        float magnification = (float) Math.clamp(scale.advance(elapsed, frequency, damping)
+                + pulse.advance(elapsed, frequency * 1.4, damping), 0.35, 2.5);
         float offsetX = (float) dx.advance(elapsed, frequency, damping);
         float offsetY = (float) dy.advance(elapsed, frequency, damping);
         float radians = (float) angle.advance(elapsed, frequency, damping);
@@ -116,7 +116,7 @@ final class ItemPreview extends AbstractWidget {
         JuiceConfig config = ConfigManager.current();
         if (config.enabled() && config.inventory().enabled() && config.inventory().stackPulse()
                 && !config.extended().reducedMotion()) {
-            pulse.snap(config.intensity() * 0.05);
+            pulse.snap(config.intensity() * (config.inventory().stackPulseScale() - 1));
             pulse.setTarget(0);
         }
     }

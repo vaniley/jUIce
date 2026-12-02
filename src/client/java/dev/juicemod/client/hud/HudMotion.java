@@ -24,6 +24,10 @@ public final class HudMotion {
     private double intensity;
     private double spatialIntensity;
     private double frequency;
+    private double hotbarGlide = 7;
+    private double pulseScale = 0.055;
+    private double indicatorLift = 0.55;
+    private double actionbarLift = 1.5;
     private int selected = -1;
     private double selectionTime = INACTIVE;
     private int health;
@@ -55,7 +59,11 @@ public final class HudMotion {
         frame++;
         intensity = config.intensity();
         spatialIntensity = config.extended().reducedMotion() ? 0 : intensity;
-        frequency = Math.max(36, config.springFrequency() * 2.2 * config.speed());
+        hotbarGlide = config.extended().hudHotbarGlide();
+        pulseScale = config.extended().hudPulseScale();
+        indicatorLift = config.extended().hudIndicatorLift();
+        actionbarLift = config.extended().hudActionbarLift();
+        frequency = Math.min(1000, Math.max(36, config.springFrequency() * 2.2 * config.speed()));
         delta = fresh ? 0 : elapsed;
         time += delta * config.speed();
         for (int i = effects.size() - 1; i >= 0; i--) {
@@ -82,11 +90,11 @@ public final class HudMotion {
             selection.advance(delta, frequency, 1);
         }
         // Keep the frame's center inside the actual selected cell throughout the movement.
-        return (float) Math.clamp((selection.value() - slot) * 7 * spatialIntensity, -9, 9);
+        return (float) Math.clamp((selection.value() - slot) * hotbarGlide * spatialIntensity, -18, 18);
     }
 
     public float itemScale(int slot) {
-        return slot == selected ? 1 + pulse(selectionTime, 0.15, 0.055) : 1;
+        return slot == selected ? 1 + pulse(selectionTime, 0.15, pulseScale) : 1;
     }
 
     public float healthLift(int health, int absorption, float maximum) {
@@ -100,7 +108,7 @@ public final class HudMotion {
         if (!continuous || health <= Math.max(6, maximum * 0.25f)) {
             healthTime = INACTIVE;
         }
-        return pulse(healthTime, 0.14, 0.55);
+        return pulse(healthTime, 0.14, indicatorLift);
     }
 
     public float foodLift(int food) {
@@ -113,7 +121,7 @@ public final class HudMotion {
         if (!continuous || food <= 4) {
             foodTime = INACTIVE;
         }
-        return pulse(foodTime, 0.14, 0.55);
+        return pulse(foodTime, 0.14, indicatorLift);
     }
 
     public int effectColor(MobEffectInstance effect, int vanilla) {
@@ -144,7 +152,7 @@ public final class HudMotion {
             messageTime = time;
         }
         messageFrame = frame;
-        return pulse(messageTime, 0.16, 1.5);
+        return pulse(messageTime, 0.16, actionbarLift);
     }
 
     private float pulse(double start, double duration, double amplitude) {

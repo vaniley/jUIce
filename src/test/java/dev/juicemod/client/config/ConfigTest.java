@@ -6,12 +6,17 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonParseException;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.StringReader;
 import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Objects;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -25,14 +30,23 @@ class ConfigTest {
             JuiceConfig chosen = JuiceConfig.defaults().select(preset);
             assertEquals(chosen, roundTrip(chosen));
         }
-        JuiceConfig custom = ConfigCodec.update(JuiceConfig.defaults(), ConfigOption.BUTTON_MAGNETISM, 1.75);
+        JuiceConfig custom = ConfigCodec.update(JuiceConfig.defaults(), ConfigOption.BUTTON_MAGNETISM, 18.5);
+        custom = ConfigCodec.update(custom, ConfigOption.BUTTON_SHINE_COOLDOWN, 3.5);
+        custom = ConfigCodec.update(custom, ConfigOption.BUTTON_SHINE_CHANCE, 0.45);
         custom = ConfigCodec.update(custom, ConfigOption.ITEM_PICKUP, 0);
         custom = ConfigCodec.update(custom, ConfigOption.TEXT_FIELDS_ENABLED, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.HUD_HOTBAR_GLIDE, 12);
         assertEquals(Preset.CUSTOM, custom.preset());
-        assertEquals(1.75, custom.buttons().magnetism());
+        assertEquals(18.5, custom.buttons().magnetism());
+        assertEquals(3.5, custom.buttons().shineCooldown());
+        assertEquals(0.45, custom.buttons().shineChance());
         assertFalse(custom.inventory().pickup());
         assertFalse(custom.extended().textFields());
+        assertEquals(12, custom.extended().hudHotbarGlide());
         assertEquals(custom, roundTrip(custom));
+        JuiceConfig resetButtons = ConfigCodec.resetGroup(custom, ConfigOption.Group.BUTTONS);
+        assertEquals(JuiceConfig.defaults().buttons(), resetButtons.buttons());
+        assertEquals(12, resetButtons.extended().hudHotbarGlide());
     }
 
     @Test
@@ -79,7 +93,7 @@ class ConfigTest {
                  "inventory":{"enabled":false,"tiltDegrees":9}}
                 """);
         JuiceConfig smooth = JuiceConfig.defaults().select(Preset.SMOOTH);
-        assertEquals(2, result.speed());
+        assertEquals(4, result.speed());
         assertTrue(result.enabled());
         assertEquals(1, result.dampingRatio());
         assertEquals(1, result.buttons().hoverScale());
@@ -87,7 +101,7 @@ class ConfigTest {
         assertEquals(smooth.buttons().magnetism(), result.buttons().magnetism());
         assertEquals(smooth.sliders(), result.sliders());
         assertFalse(result.inventory().enabled());
-        assertEquals(4, result.inventory().tiltDegrees());
+        assertEquals(9, result.inventory().tiltDegrees());
     }
 
     @Test
@@ -108,11 +122,29 @@ class ConfigTest {
                 {"version":1,"preset":"REDUCED_MOTION","buttons":{"enabled":false},
                  "inventory":{"placement":true}}
                 """);
-        assertEquals(2, result.version());
+        assertEquals(JuiceConfig.VERSION, result.version());
         assertFalse(result.buttons().enabled());
         assertTrue(result.inventory().placement());
         assertEquals(JuiceConfig.defaults().select(Preset.REDUCED_MOTION).extended(), result.extended());
         assertEquals(result, roundTrip(result));
+    }
+
+    @Test
+    void versionTwoKeepsExistingTuningAndSuppliesNewPressAndImpactSettings() {
+        JuiceConfig old = read("""
+                {"version":2,"preset":"CUSTOM","buttons":{"pressScale":0.97,"magnetism":1.5},
+                 "sliders":{"dragStretch":0.1},"inventory":{"hoverScale":1.06}}
+                """);
+        assertEquals(3, old.version());
+        assertEquals(0.97, old.buttons().pressScale());
+        assertEquals(1.5, old.buttons().magnetism());
+        assertEquals(0.1, old.sliders().dragStretch());
+        assertEquals(1.06, old.inventory().hoverScale());
+        assertTrue(old.sliders().edgeImpact());
+        assertEquals(115, old.buttons().pressAttack());
+        assertEquals(2.0, old.buttons().shineCooldown());
+        assertEquals(0.7, old.buttons().shineChance());
+        assertEquals(old, roundTrip(old));
     }
 
     @Test
@@ -140,7 +172,7 @@ class ConfigTest {
         assertThrows(JsonParseException.class, () -> read("{\"version\":-1}"));
         assertThrows(JsonParseException.class, () -> read("{\"version\":1.25}"));
         assertThrows(JsonParseException.class, () -> read("{\"version\":\"1\"}"));
-        assertThrows(ConfigCodec.UnsupportedVersionException.class, () -> read("{\"version\":3}"));
+        assertThrows(ConfigCodec.UnsupportedVersionException.class, () -> read("{\"version\":4}"));
         assertThrows(ConfigCodec.UnsupportedVersionException.class, () -> read("{\"version\":1e1000}"));
     }
 
@@ -163,11 +195,44 @@ class ConfigTest {
     @Test
     void refusesToOverwriteAFutureFormat() throws IOException {
         Path path = directory.resolve("juice.json");
-        String future = "{\"version\":3,\"futureProperty\":42}";
+        String future = "{\"version\":4,\"futureProperty\":42}";
         Files.writeString(path, future);
         ConfigFile file = new ConfigFile(path);
         assertThrows(ConfigCodec.UnsupportedVersionException.class, () -> file.write(JuiceConfig.defaults()));
         assertEquals(future, Files.readString(path));
+    }
+
+    @Test
+    void everyConfigOptionHasEnglishAndRussianLabelsAndTooltips() throws IOException {
+        JsonObject en = readLang("/assets/juice/lang/en_us.json");
+        JsonObject ru = readLang("/assets/juice/lang/ru_ru.json");
+        for (ConfigOption option : ConfigOption.values()) {
+            String key = "juice.config.option." + option.group().key() + "." + option.key();
+            assertTrue(en.has(key), "Missing en_us key: " + key);
+            assertTrue(ru.has(key), "Missing ru_ru key: " + key);
+            assertTrue(en.has(key + ".tooltip"), "Missing en_us tooltip: " + key + ".tooltip");
+            assertTrue(ru.has(key + ".tooltip"), "Missing ru_ru tooltip: " + key + ".tooltip");
+        }
+    }
+
+    @Test
+    void updatesEveryOptionDirectlyAndPreservesOtherFields() {
+        JuiceConfig base = JuiceConfig.defaults();
+        for (ConfigOption option : ConfigOption.values()) {
+            double target = option.unit() == ConfigOption.Unit.FLAG
+                    ? (option.read(base) > 0.5 ? 0 : 1)
+                    : (option.read(base) == option.maximum() ? option.minimum() : option.maximum());
+            JuiceConfig updated = ConfigCodec.update(base, option, target);
+            assertEquals(target, option.read(updated), option.name());
+            assertEquals(updated, roundTrip(updated), option.name());
+        }
+    }
+
+    private static JsonObject readLang(String resource) throws IOException {
+        try (var stream = Objects.requireNonNull(ConfigTest.class.getResourceAsStream(resource), resource);
+             var reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+            return JsonParser.parseReader(reader).getAsJsonObject();
+        }
     }
 
     private static JuiceConfig read(String json) {
