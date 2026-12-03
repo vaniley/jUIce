@@ -6,6 +6,7 @@
 | P0 | Done | Smoke-test settings and preview, vanilla inventory, chest and widget interactions |
 | P1 | Open | Complete the in-game compatibility, graphical, and frame-time matrix |
 | P1 | Open | Extend diagnostics and verify state cleanup under repeated opens and fast interactions |
+| P1 | Open | Verify tooltip follow and swing in game: rotated text and bundle or map images, frame rates, GUI scales, and the edge flip of the positioner |
 | P1 | Open | Verify input methods, resource-pack tooltips, list selection, and HUD on additional backends |
 | P2 | Open | Extend per-effect settings inside the new modules and test non-vanilla list widgets and HUD overlays |
 | P2 | Open | Extend notification coverage beyond the action bar where a compatible hook is available |

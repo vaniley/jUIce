@@ -11,7 +11,7 @@ The carried item's vanilla stratum is preserved. Its position follows the cursor
 
 ## Extended surfaces
 
-- Deferred tooltips keep the vanilla positioner. Their background, frame, text, and image submissions share a short inward matrix transform. Background, frame, and standard text also ease their alpha. Embedded images use their original opacity. A change in dimensions adds a bounded inward size response.
+- Deferred tooltips keep the vanilla positioner. Their background, frame, text, and image submissions share a short inward matrix transform. Background, frame, and standard text also ease their alpha. Embedded images use their original opacity. A change in dimensions adds a bounded inward size response. Cursor-anchored tooltips also follow the cursor: the same matrix translates the tooltip so the corner nearest the cursor trails it by a few GUI pixels, then rotates the tooltip about that corner. Hit testing and the vanilla position are unchanged. Tooltips whose nearest corner is more than 40 GUI pixels from the cursor, such as keyboard-focus tooltips, stay still.
 - Selection lists advance the vanilla scroll offset before extracting entries. The scrollbar and list hit tests read this same offset. Highlights use the existing row scissor and enter before the row contents.
 - Text field focus blends the original border sprites. Caret opacity softens at the start and end of the vanilla visible blink phase. The composing text path keeps its original caret.
 - Selected menus offset eligible button and slider extraction by up to a few GUI pixels on arrival. The low-opacity scrim is submitted before deferred tooltips and subtitles.

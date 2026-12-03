@@ -13,7 +13,7 @@ Run `./gradlew :animation-core:benchmark` for the core microbenchmark. Use `./gr
 | Menus | Title, pause, graphical and sound settings, server list, world list |
 | Widgets | Fast boundary crossing, press/release, keyboard tab and activation, disabled controls, low and high slider endpoints |
 | Inventory | Player, creative, chest, shulker, furnace, crafting; pickup/drop, right click, drag distribution and shift-click |
-| Rendering | Adjacent items, stack counts, bar transitions, enchanted glint, 2D/3D replacement pack models, tooltip layering |
+| Rendering | Adjacent items, stack counts, bar transitions, enchanted glint, 2D/3D replacement pack models, tooltip layering, rotated tooltip text and embedded images during follow swing |
 | Display | GUI scales, resize, focus loss and restore, fullscreen/windowed, low/high FPS, Vulkan and OpenGL where available |
 | Settings | Reset, effect changes during play, reduced motion, Russian and English, Mod Menu installed and absent |
 | Integration | Each compatible mod and backend listed in [Compatibility](COMPATIBILITY.md) in isolation, then common combinations |

@@ -20,8 +20,10 @@ Recorded in Minecraft 26.3 with a tuned Bouncy preset. Select a preview to open 
 | Magnetic buttons | Slider impact and shake |
 | --- | --- |
 | [![A menu button follows the cursor, catches a glint, and compresses on click](https://cdn.modrinth.com/data/1yrCmlkq/images/c9c4b6067dff874ced132b760b7d7e392a650518.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/c9c4b6067dff874ced132b760b7d7e392a650518.webp) | [![The Options menu shakes and settles after the FOV slider hits its limits](https://cdn.modrinth.com/data/1yrCmlkq/images/d77eb700351acad208608f04ba6ba80a594f8af2.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/d77eb700351acad208608f04ba6ba80a594f8af2.webp) |
-| **Tooltip transitions** | **Inventory feedback** |
-| [![Tooltips fade and scale in as the cursor moves between controls](https://cdn.modrinth.com/data/1yrCmlkq/images/45bcc9780d06f657fbf34a6868999393bffb0511.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/45bcc9780d06f657fbf34a6868999393bffb0511.webp) | [![Inventory items lean toward the cursor as a player moves apples and splits an amethyst stack](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp) |
+| **Tooltip follow and swing** | **Inventory feedback** |
+| [![The tooltip corner trails the cursor while the rest of the tooltip swings around it and settles](docs/media/tooltip-follow.webp)](docs/media/tooltip-follow.webp) | [![Inventory items lean toward the cursor as a player moves apples and splits an amethyst stack](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp) |
+
+The tooltip preview is rendered from the `TooltipMotion` and `TooltipFollow` classes driven by a scripted cursor path, not captured in game. It will be replaced by an in-game recording. The [previous tooltip recording](https://cdn.modrinth.com/data/1yrCmlkq/images/45bcc9780d06f657fbf34a6868999393bffb0511.webp) shows the fade and scale in Minecraft 26.3.
 
 ## What moves
 
@@ -30,7 +32,7 @@ Recorded in Minecraft 26.3 with a tuned Bouncy preset. Select a preview to open 
 | Buttons and toggles | Magnetic hover, diagonal shine, spring press, focus emphasis, and toggle feedback |
 | Sliders | Handle stretch and lag, track emphasis, settling, and optional screen shake when a fast drag hits the end of the range |
 | Inventory | Item tilt and hover scale, slot highlights, pickup and placement feedback, stack pulses, and durability bar transitions |
-| Menus and text | Tooltip transitions, smooth scrolling in supported lists, text-field focus and caret feedback, and short menu arrivals |
+| Menus and text | Tooltip transitions with cursor-follow lag and swing, smooth scrolling in supported lists, text-field focus and caret feedback, and short menu arrivals |
 | HUD | Animated hotbar selection, XP, health, hunger, effects, and action-bar feedback |
 
 ## Install

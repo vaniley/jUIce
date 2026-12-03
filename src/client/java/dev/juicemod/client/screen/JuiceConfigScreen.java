@@ -262,7 +262,8 @@ public final class JuiceConfigScreen extends Screen {
                 if (advancedMode) {
                     addSection(panel, rowWidth, columns, columnWidth, "extended.overlays",
                             ConfigOption.TOOLTIPS_ENABLED, ConfigOption.TOOLTIP_SCALE,
-                            ConfigOption.TOOLTIP_FADE, ConfigOption.LISTS_ENABLED,
+                            ConfigOption.TOOLTIP_FADE, ConfigOption.TOOLTIP_LAG,
+                            ConfigOption.TOOLTIP_SWING, ConfigOption.LISTS_ENABLED,
                             ConfigOption.LIST_HIGHLIGHT_OPACITY, ConfigOption.LIST_OVERSCROLL,
                             ConfigOption.LIST_SCROLL_FREQUENCY);
                     addSection(panel, rowWidth, columns, columnWidth, "extended.screens",
@@ -429,7 +430,8 @@ public final class JuiceConfigScreen extends Screen {
             return option != ConfigOption.ITEM_STACK_PULSE_SCALE || config.inventory().stackPulse();
         }
         if (option.group() == Group.EXTENDED) {
-            if ((option == ConfigOption.TOOLTIP_SCALE || option == ConfigOption.TOOLTIP_FADE)
+            if ((option == ConfigOption.TOOLTIP_SCALE || option == ConfigOption.TOOLTIP_FADE
+                    || option == ConfigOption.TOOLTIP_LAG || option == ConfigOption.TOOLTIP_SWING)
                     && !config.extended().tooltips()) {
                 return false;
             }
