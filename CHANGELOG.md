@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.4
+
+- Make deferred tooltips follow the cursor: the corner nearest the cursor trails it slightly and the rest of the tooltip swings around that corner and settles. Add Tooltip Follow Lag and Tooltip Swing settings. Saved profiles receive the defaults without a schema change.
+- Keep tooltip follow stable on long frames and when the positioner flips sides or the screen changes. Only cursor-positioned tooltips move, and the tooltip stays inside the viewport.
+
 ## 0.1.0-alpha.3
 
 - Add tunable button press springs, compression, and shine timing.

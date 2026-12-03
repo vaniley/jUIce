@@ -72,6 +72,8 @@ public enum ConfigOption {
     TOOLTIPS_ENABLED(Group.EXTENDED, "tooltips", c -> c.extended().tooltips()),
     TOOLTIP_SCALE(Group.EXTENDED, "tooltipScale", Unit.PERCENT, 0, 0.15, 0.002, c -> c.extended().tooltipScale()),
     TOOLTIP_FADE(Group.EXTENDED, "tooltipFade", Unit.PERCENT, 0, 0.8, 0.02, c -> c.extended().tooltipFade()),
+    TOOLTIP_LAG(Group.EXTENDED, "tooltipLag", Unit.PIXELS, 0, 8, 0.25, c -> c.extended().tooltipLag()),
+    TOOLTIP_SWING(Group.EXTENDED, "tooltipSwing", Unit.DEGREES, 0, 10, 0.5, c -> c.extended().tooltipSwing()),
     LISTS_ENABLED(Group.EXTENDED, "lists", c -> c.extended().lists()),
     LIST_HIGHLIGHT_OPACITY(Group.EXTENDED, "listHighlightOpacity", Unit.PERCENT, 0, 0.4, 0.005,
             c -> c.extended().listHighlightOpacity()),

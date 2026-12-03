@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.juicemod.client.config.ConfigManager;
 import dev.juicemod.client.config.JuiceConfig;
+import dev.juicemod.client.tooltip.TooltipFollow;
 import dev.juicemod.client.tooltip.TooltipMotion;
 import dev.juicemod.client.tooltip.TooltipOpacity;
 import java.util.List;
@@ -13,6 +14,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2fStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,6 +26,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(GuiGraphicsExtractor.class)
 abstract class TooltipExtractorMixin implements TooltipOpacity {
     @Unique private static final TooltipMotion JUICE_TOOLTIP = new TooltipMotion();
+    @Unique private static final TooltipFollow JUICE_TOOLTIP_FOLLOW = new TooltipFollow();
+    @Unique private int juice$cursorX;
+    @Unique private int juice$cursorY;
+    @Unique private boolean juice$cursorAnchored;
     @Unique private boolean juice$deferred;
     @Unique private boolean juice$visible;
     @Unique private double juice$tooltipOpacity = 1;
@@ -46,6 +52,7 @@ abstract class TooltipExtractorMixin implements TooltipOpacity {
     private void juice$finishTooltip(int mouseX, int mouseY, float delta, CallbackInfo callback) {
         if (!juice$visible) {
             JUICE_TOOLTIP.hide();
+            JUICE_TOOLTIP_FOLLOW.reset();
         }
         juice$visible = false;
     }
@@ -59,6 +66,10 @@ abstract class TooltipExtractorMixin implements TooltipOpacity {
             return;
         }
         boolean previousDeferred = juice$deferred;
+        juice$cursorX = x;
+        juice$cursorY = y;
+        // Widget tooltips use their own positioners and stay put.
+        juice$cursorAnchored = positioner == DefaultTooltipPositioner.INSTANCE;
         double previousOpacity = juice$tooltipOpacity;
         float previousScale = juice$tooltipScale;
         Matrix3x2fStack pose = ((GuiGraphicsExtractor) (Object) this).pose().pushMatrix();
@@ -87,6 +98,31 @@ abstract class TooltipExtractorMixin implements TooltipOpacity {
                         config.extended().tooltipFade());
                 juice$tooltipOpacity = JUICE_TOOLTIP.opacity();
                 juice$tooltipScale = JUICE_TOOLTIP.scale();
+                JUICE_TOOLTIP_FOLLOW.own(client.gui.screen());
+                if (config.extended().reducedMotion() || !juice$cursorAnchored) {
+                    JUICE_TOOLTIP_FOLLOW.reset();
+                } else {
+                    JUICE_TOOLTIP_FOLLOW.sample(System.nanoTime(), juice$cursorX, juice$cursorY, x, y, width, height,
+                            config.speed(), config.intensity(), config.springFrequency(), config.dampingRatio(),
+                            config.extended().tooltipLag(), config.extended().tooltipSwing());
+                    JUICE_TOOLTIP_FOLLOW.clipTo(((GuiGraphicsExtractor) (Object) this).guiWidth(),
+                            ((GuiGraphicsExtractor) (Object) this).guiHeight());
+                }
+                if (JUICE_TOOLTIP_FOLLOW.isMoving()) {
+                    // The corner nearest the cursor trails it; the rest of the tooltip swings about that corner.
+                    float pivotX = JUICE_TOOLTIP_FOLLOW.pivotX();
+                    float pivotY = JUICE_TOOLTIP_FOLLOW.pivotY();
+                    if (juice$tooltipScale != 1) {
+                        // The scale below runs first, so it moves the hinge with the visible corner.
+                        float centerX = x + width * 0.5f;
+                        float centerY = y + height * 0.5f;
+                        pivotX = centerX + (pivotX - centerX) * juice$tooltipScale;
+                        pivotY = centerY + (pivotY - centerY) * juice$tooltipScale;
+                    }
+                    graphics.pose().translate(JUICE_TOOLTIP_FOLLOW.offsetX(), JUICE_TOOLTIP_FOLLOW.offsetY())
+                            .translate(pivotX, pivotY).rotate(JUICE_TOOLTIP_FOLLOW.rotation())
+                            .translate(-pivotX, -pivotY);
+                }
                 if (juice$tooltipScale != 1) {
                     float centerX = x + width * 0.5f;
                     float centerY = y + height * 0.5f;
