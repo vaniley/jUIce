@@ -86,6 +86,26 @@ class TooltipFollowTest {
         assertFalse(disabled.isMoving());
     }
 
+    @Test
+    void longFrameMatchesSplitFramesAtMaximumSpeedAndFrequency() {
+        TooltipFollow longFrame = new TooltipFollow();
+        TooltipFollow splitFrames = new TooltipFollow();
+        sampleFast(longFrame, 0, 60);
+        sampleFast(splitFrames, 0, 60);
+
+        sampleFast(longFrame, 100_000_000L, 102);
+        sampleFast(splitFrames, 50_000_000L, 102);
+        sampleFast(splitFrames, 100_000_000L, 102);
+
+        assertEquals(splitFrames.offsetY(), longFrame.offsetY(), 1e-4);
+        assertEquals(splitFrames.rotation(), longFrame.rotation(), 1e-4);
+        assertFalse(longFrame.isMoving());
+    }
+
+    private static void sampleFast(TooltipFollow follow, long now, int cursorY) {
+        follow.sample(now, 100, cursorY, 112, cursorY - 12, 110, 30, 4, 1, 120, 0.84, 3, 3.5);
+    }
+
     private static double peakRotation(double fps) {
         TooltipFollow follow = new TooltipFollow();
         long step = (long) (1e9 / fps);

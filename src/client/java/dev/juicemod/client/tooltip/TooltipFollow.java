@@ -13,7 +13,6 @@ package dev.juicemod.client.tooltip;
  */
 public final class TooltipFollow {
     private static final double MAX_STEP = 1.0 / 240;
-    private static final int MAX_STEPS = 48;
     private static final double MAX_FRAME = 0.1;
     private static final long RESTART_GAP = 250_000_000L;
     /** A tooltip whose nearest corner is farther from the cursor than this is positioned by something else. */
@@ -105,7 +104,7 @@ public final class TooltipFollow {
 
         double elapsed = Math.min(MAX_FRAME, (now - previousFrame) * 1e-9) * speed;
         previousFrame = now;
-        int steps = Math.clamp((int) Math.ceil(elapsed / MAX_STEP), 1, MAX_STEPS);
+        int steps = Math.max(1, (int) Math.ceil(elapsed / MAX_STEP));
         double h = elapsed / steps;
 
         double anchorOmega = Math.clamp(frequency * 1.6, 8, 160);
