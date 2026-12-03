@@ -87,6 +87,51 @@ class TooltipFollowTest {
     }
 
     @Test
+    void hingeFlipStartsAttachedAndLevel() {
+        TooltipFollow follow = new TooltipFollow();
+        sampleAt(follow, 0, 170, 50);
+        for (int frame = 1; frame <= 4; frame++) {
+            sampleAt(follow, frame, 170 + frame * 4, 50);
+        }
+        assertTrue(follow.isMoving());
+        sampleAt(follow, 5, 300, 50);
+        assertFalse(follow.isMoving(), "A tooltip that flips sides starts attached and level");
+        assertEquals(310, follow.pivotX());
+        assertEquals(40, follow.pivotY());
+    }
+
+    @Test
+    void clipKeepsTheTooltipInsideTheViewport() {
+        TooltipFollow follow = new TooltipFollow();
+        sampleAtEdge(follow, 0, 270, 50);
+        for (int frame = 1; frame <= 5; frame++) {
+            sampleAtEdge(follow, frame, 270 - frame * 6, 50);
+        }
+        assertTrue(follow.offsetX() > 0, "Leftward motion lets the tooltip trail to the right");
+        follow.clipTo(360, 300);
+        double cos = Math.cos(follow.rotation());
+        double sin = Math.sin(follow.rotation());
+        for (double cx : new double[] {250, 360}) {
+            for (double cy : new double[] {40, 70}) {
+                double tx = follow.pivotX() + (cx - follow.pivotX()) * cos - (cy - follow.pivotY()) * sin
+                        + follow.offsetX();
+                double ty = follow.pivotY() + (cx - follow.pivotX()) * sin + (cy - follow.pivotY()) * cos
+                        + follow.offsetY();
+                assertTrue(tx >= -1e-3 && tx <= 360 + 1e-3, "Horizontal bounds are clamped");
+                assertTrue(ty >= -1e-3 && ty <= 300 + 1e-3, "Vertical bounds are clamped");
+            }
+        }
+    }
+
+    private static void sampleAt(TooltipFollow follow, long frame, double cursorX, double cursorY) {
+        follow.sample(frame * FRAME, cursorX, cursorY, 200, 40, 110, 30, 1, 1, 26, 0.84, 3, 3.5);
+    }
+
+    private static void sampleAtEdge(TooltipFollow follow, long frame, double cursorX, double cursorY) {
+        follow.sample(frame * FRAME, cursorX, cursorY, 250, 40, 110, 30, 1, 1, 26, 0.84, 3, 3.5);
+    }
+
+    @Test
     void longFrameMatchesSplitFramesAtMaximumSpeedAndFrequency() {
         TooltipFollow longFrame = new TooltipFollow();
         TooltipFollow splitFrames = new TooltipFollow();

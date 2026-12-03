@@ -10,7 +10,7 @@
 | Item placement and count | Responsive damped pulses on the tracked interaction |
 | Sliders | Responsive deformation during drag, small visual smoothing outside drag |
 | Tooltips | 125 ms fade from readable opacity and up to 1.4% initial shrink |
-| Tooltip follow | Corner nearest the cursor trails it by up to 3 GUI pixels on a stiff critically damped spring. The rest swings about that corner by up to 3.5°, and the far corner moves at most 6 GUI pixels. The swing is driven by the corner's acceleration, so it starts with the movement and settles after the cursor stops. |
+| Tooltip follow | Corner nearest the cursor trails it by up to 3 GUI pixels on a stiff critically damped spring. The rest swings about that corner by up to 3.5°, and the far corner moves at most 6 GUI pixels. The swing is driven by the corner's acceleration, so it starts with the movement and settles after the cursor stops. It restarts from rest when the positioner flips the tooltip to another corner. |
 | Menu arrival | Up to 1.75 GUI pixels of lift and 180 ms scrim fade |
 | Menu stagger | Optional 20 ms between eligible widgets, capped at 60 ms |
 

@@ -6,7 +6,7 @@ Run `./gradlew build` on JDK 25. Tests check analytic spring regimes, different 
 
 Run `./gradlew :animation-core:benchmark` for the core microbenchmark. Use `./gradlew smokeClient` to run a staged copy of the packaged JAR in `build/smoke-client`. This profile keeps test worlds and configuration outside normal player profiles.
 
-The tooltip follow regression compares a 100 ms frame against two 50 ms frames at maximum configured speed and spring frequency. It checks that both simulations settle to the same position and angle.
+The tooltip follow regressions compare a 100 ms frame against two 50 ms frames at maximum configured speed and spring frequency, check that both simulations settle to the same position and angle, and check that a hinge flip restarts from rest and the moved rectangle is clamped to the viewport.
 
 ## Client verification matrix
 

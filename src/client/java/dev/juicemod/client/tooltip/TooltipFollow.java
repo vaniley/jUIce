@@ -1,5 +1,7 @@
 package dev.juicemod.client.tooltip;
 
+import java.lang.ref.WeakReference;
+
 /**
  * Cursor-follow response for a cursor-anchored tooltip.
  *
@@ -9,7 +11,7 @@ package dev.juicemod.client.tooltip;
  * spring pulls the plate back to level. A sudden downward move therefore drags the corner along immediately
  * while the far side swings behind it and settles.
  *
- * <p>The state holds no screen or tooltip references and takes monotonic time from the caller.
+ * <p>The state holds no tooltip contents, only a weak screen owner, and takes monotonic time from the caller.
  */
 public final class TooltipFollow {
     private static final double MAX_STEP = 1.0 / 240;
@@ -26,7 +28,10 @@ public final class TooltipFollow {
     private static final double REST_ANGLE = 1e-4;
     private static final double REST_OFFSET = 0.01;
 
+    private WeakReference<Object> owner = new WeakReference<>(null);
     private boolean active;
+    private boolean rightHinge;
+    private boolean bottomHinge;
     private long previousFrame;
     private double anchorX;
     private double anchorY;
@@ -40,6 +45,50 @@ public final class TooltipFollow {
     private float rotation;
     private float pivotX;
     private float pivotY;
+    private double rectX;
+    private double rectY;
+    private double rectWidth;
+    private double rectHeight;
+
+    /** Drops motion when a different screen starts using the tooltip. */
+    public void own(Object screen) {
+        if (owner.get() != screen) {
+            owner = new WeakReference<>(screen);
+            reset();
+        }
+    }
+
+    /** Moves the current offset inward so the tooltip rectangle stays inside the viewport. */
+    public void clipTo(int guiWidth, int guiHeight) {
+        double cos = Math.cos(rotation);
+        double sin = Math.sin(rotation);
+        double minX = Double.POSITIVE_INFINITY;
+        double maxX = Double.NEGATIVE_INFINITY;
+        double minY = Double.POSITIVE_INFINITY;
+        double maxY = Double.NEGATIVE_INFINITY;
+        for (double cx : new double[] {rectX, rectX + rectWidth}) {
+            for (double cy : new double[] {rectY, rectY + rectHeight}) {
+                double dx = cx - pivotX;
+                double dy = cy - pivotY;
+                double tx = pivotX + dx * cos - dy * sin + offsetX;
+                double ty = pivotY + dx * sin + dy * cos + offsetY;
+                minX = Math.min(minX, tx);
+                maxX = Math.max(maxX, tx);
+                minY = Math.min(minY, ty);
+                maxY = Math.max(maxY, ty);
+            }
+        }
+        if (minX < 0) {
+            offsetX -= (float) minX;
+        } else if (maxX > guiWidth) {
+            offsetX -= (float) (maxX - guiWidth);
+        }
+        if (minY < 0) {
+            offsetY -= (float) minY;
+        } else if (maxY > guiHeight) {
+            offsetY -= (float) (maxY - guiHeight);
+        }
+    }
 
     /** Drops all motion so the next sample starts attached and level. */
     public void reset() {
@@ -73,12 +122,19 @@ public final class TooltipFollow {
     public void sample(long now, double cursorX, double cursorY, int x, int y, int width, int height,
                        double speed, double strength, double frequency, double damping,
                        double maxLag, double maxSwingDegrees) {
-        double left = x;
-        double right = (double) x + width;
-        double top = y;
-        double bottom = (double) y + height;
-        pivotX = (float) (Math.abs(cursorX - left) <= Math.abs(cursorX - right) ? left : right);
-        pivotY = (float) (Math.abs(cursorY - top) <= Math.abs(cursorY - bottom) ? top : bottom);
+        rectX = x;
+        rectY = y;
+        rectWidth = width;
+        rectHeight = height;
+        boolean right = cursorX > x + width * 0.5;
+        boolean bottom = cursorY > y + height * 0.5;
+        if (right != rightHinge || bottom != bottomHinge) {
+            reset();
+        }
+        rightHinge = right;
+        bottomHinge = bottom;
+        pivotX = right ? (float) x + width : x;
+        pivotY = bottom ? (float) y + height : y;
 
         double lag = Math.max(0, maxLag * strength);
         double farCorner = Math.hypot(width, height);
