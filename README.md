@@ -59,7 +59,7 @@ Use JDK 25 and the Gradle wrapper.
 ./gradlew smokeClient
 ```
 
-The distributable is `build/libs/juice-0.1.0-alpha.3.jar`. The smoke task launches that artifact in a separate Fabric profile. See [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md), and the [Changelog](CHANGELOG.md).
+The distributable is `build/libs/juice-0.1.0-alpha.4.jar`. The smoke task launches that artifact in a separate Fabric profile. See [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md), and the [Changelog](CHANGELOG.md).
 
 ## По-русски
 
