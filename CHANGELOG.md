@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.5
+
+- Add subtle text-field micro-tremor on click, typing, and deletion, plus spring-animated character emergence from slightly below with opacity fade-in. Add `Text Field Tremor` and `Character Pop Lift` settings under **More → Text Fields & Transitions** (preserving schema version 3 compatibility).
+- Prevent right-clicking inactive sliders in `jUIce Settings` from resetting values, and refresh dependent shine control states live when dragging `Button Shine Opacity`.
+- Place the `jUIce Settings` button in the next free cell of `OptionsScreen`'s grid layout, use a weak screen reference in `SliderImpactPresentation`, and remove an unused import in `CheckboxMixin`.
+- Replace the scripted tooltip preview in `README.md` with an in-game Minecraft 26.3 capture.
+
 ## 0.1.0-alpha.4
 
 - Make deferred tooltips follow the cursor: the corner nearest the cursor trails it slightly and the rest of the tooltip swings around that corner and settles. Add Tooltip Follow Lag and Tooltip Swing settings. Saved profiles receive the defaults without a schema change.

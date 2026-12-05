@@ -94,9 +94,9 @@ final class ConfigCodec {
                     config.enabled(), config.intensity(), config.speed(), config.springFrequency(),
                     config.dampingRatio(), config.debug(), b, s, updateInventory(inv, option, normalized, flag), ext);
             case TOOLTIPS_ENABLED, TOOLTIP_SCALE, TOOLTIP_FADE, TOOLTIP_LAG, TOOLTIP_SWING, LISTS_ENABLED, LIST_HIGHLIGHT_OPACITY,
-                 LIST_OVERSCROLL, LIST_SCROLL_FREQUENCY, TEXT_FIELDS_ENABLED, TEXT_CARET_FADE, TRANSITIONS_ENABLED,
-                 TRANSITION_OFFSET, STAGGER_ENABLED, STAGGER_DELAY, HUD_ENABLED, HUD_HOTBAR_GLIDE, HUD_PULSE_SCALE,
-                 HUD_INDICATOR_LIFT, HUD_ACTIONBAR_LIFT, REDUCED_MOTION -> new JuiceConfig(JuiceConfig.VERSION, preset,
+                 LIST_OVERSCROLL, LIST_SCROLL_FREQUENCY, TEXT_FIELDS_ENABLED, TEXT_CARET_FADE, TEXT_SHAKE,
+                 TEXT_CHAR_LIFT, TRANSITIONS_ENABLED, TRANSITION_OFFSET, STAGGER_ENABLED, STAGGER_DELAY, HUD_ENABLED,
+                 HUD_HOTBAR_GLIDE, HUD_PULSE_SCALE, HUD_INDICATOR_LIFT, HUD_ACTIONBAR_LIFT, REDUCED_MOTION -> new JuiceConfig(JuiceConfig.VERSION, preset,
                     config.enabled(), config.intensity(), config.speed(), config.springFrequency(),
                     config.dampingRatio(), config.debug(), b, s, inv, updateExtended(ext, option, normalized, flag));
         };
@@ -183,7 +183,9 @@ final class ConfigCodec {
                 option == ConfigOption.HUD_INDICATOR_LIFT ? v : e.hudIndicatorLift(),
                 option == ConfigOption.HUD_ACTIONBAR_LIFT ? v : e.hudActionbarLift(),
                 option == ConfigOption.TOOLTIP_LAG ? v : e.tooltipLag(),
-                option == ConfigOption.TOOLTIP_SWING ? v : e.tooltipSwing());
+                option == ConfigOption.TOOLTIP_SWING ? v : e.tooltipSwing(),
+                option == ConfigOption.TEXT_SHAKE ? v : e.textShake(),
+                option == ConfigOption.TEXT_CHAR_LIFT ? v : e.textCharLift());
     }
 
     static JuiceConfig resetGroup(JuiceConfig config, ConfigOption.Group group) {

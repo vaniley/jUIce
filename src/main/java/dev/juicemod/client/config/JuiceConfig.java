@@ -132,7 +132,8 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
                            double listHighlightOpacity, double transitionOffset, double staggerDelayMs,
                            double hudHotbarGlide, double hudPulseScale, double listOverscroll,
                            double listScrollFrequency, double textCaretFade, double hudIndicatorLift,
-                           double hudActionbarLift, double tooltipLag, double tooltipSwing) {
+                           double hudActionbarLift, double tooltipLag, double tooltipSwing,
+                           double textShake, double textCharLift) {
         public Extended(boolean tooltips, boolean lists, boolean textFields, boolean transitions, boolean hud,
                         boolean stagger, boolean reducedMotion) {
             this(tooltips, lists, textFields, transitions, hud, stagger, reducedMotion,
@@ -154,6 +155,18 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
                     reducedMotion ? 0 : 3, reducedMotion ? 0 : 3.5);
         }
 
+        public Extended(boolean tooltips, boolean lists, boolean textFields, boolean transitions, boolean hud,
+                        boolean stagger, boolean reducedMotion, double tooltipScale, double tooltipFade,
+                        double listHighlightOpacity, double transitionOffset, double staggerDelayMs,
+                        double hudHotbarGlide, double hudPulseScale, double listOverscroll,
+                        double listScrollFrequency, double textCaretFade, double hudIndicatorLift,
+                        double hudActionbarLift, double tooltipLag, double tooltipSwing) {
+            this(tooltips, lists, textFields, transitions, hud, stagger, reducedMotion, tooltipScale, tooltipFade,
+                    listHighlightOpacity, transitionOffset, staggerDelayMs, hudHotbarGlide, hudPulseScale,
+                    listOverscroll, listScrollFrequency, textCaretFade, hudIndicatorLift, hudActionbarLift,
+                    tooltipLag, tooltipSwing, reducedMotion ? 0 : 0.55, reducedMotion ? 0 : 4.0);
+        }
+
         public Extended {
             tooltipScale = ConfigOption.TOOLTIP_SCALE.bound(tooltipScale, 0.014);
             tooltipFade = ConfigOption.TOOLTIP_FADE.bound(tooltipFade, 0.22);
@@ -169,6 +182,8 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
             hudActionbarLift = ConfigOption.HUD_ACTIONBAR_LIFT.bound(hudActionbarLift, 1.5);
             tooltipLag = ConfigOption.TOOLTIP_LAG.bound(tooltipLag, 3);
             tooltipSwing = ConfigOption.TOOLTIP_SWING.bound(tooltipSwing, 3.5);
+            textShake = ConfigOption.TEXT_SHAKE.bound(textShake, 0.55);
+            textCharLift = ConfigOption.TEXT_CHAR_LIFT.bound(textCharLift, 4.0);
         }
     }
 }

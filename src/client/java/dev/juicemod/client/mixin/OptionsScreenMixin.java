@@ -24,8 +24,9 @@ abstract class OptionsScreenMixin extends Screen {
         if (contents instanceof GridLayout grid) {
             Button button = Button.builder(Component.translatable("juice.config.title"),
                     ignored -> minecraft.gui.setScreen(new JuiceConfigScreen(this))).build();
-            // The final row of the vanilla two-column grid has an unused cell.
-            grid.addChild(button, 5, 1);
+            int[] count = {0};
+            grid.visitChildren(ignored -> count[0]++);
+            grid.addChild(button, count[0] / 2, count[0] % 2);
         }
         return contents;
     }

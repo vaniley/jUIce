@@ -50,3 +50,10 @@ On 2026-12-02, the packaged alpha.3 JAR ran in an isolated Minecraft 26.3 profil
 - Recaptured all four demos with curved pointer paths and stronger magnetism, item tilt, and slider impact settings. Frame inspection showed the Options screen oscillate after the FOV handle reached its limit while the cursor stayed still.
 - Built the updated package and verified the icon path in `fabric.mod.json`, the matching PNG inside the JAR, and archive integrity.
 - Ran 50 tests with zero failures during the clean alpha.3 release build. Verified that the packaged license matches the repository's GPL-3.0 text.
+
+## Alpha.5 checks
+
+- Ran `./gradlew clean build` under Temurin 25.0.5+8 with 62 passing automated tests (18 in `animation-core` and 44 client tests) and zero skipped or failing cases.
+- Launched the packaged JAR via `./gradlew smokeClient` in an isolated headless `gamescope` session (`960 × 540`, `NVIDIA GeForce GTX 1070`, Fabric Loader 0.20.1, Minecraft 26.3, vanilla resource pack, no optional mods):
+  - At GUI scale 2, verified `OptionsScreen` button placement and typed into the `Text Field Preview` on the `More` tab, observing the box micro-tremor and spring-animated character emergence from below with opacity fade-in.
+  - At GUI scale 3 with a tuned Bouncy/Custom profile, verified and captured the in-game Creative Inventory tooltip follow lag and swing (`docs/media/tooltip-follow.webp`).

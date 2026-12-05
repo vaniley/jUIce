@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.juicemod.client.config.ConfigManager;
 import dev.juicemod.client.config.JuiceConfig;
-import dev.juicemod.client.widget.WidgetVisuals;
 import dev.juicemod.core.Easings;
 import dev.juicemod.core.FrameClock;
 import dev.juicemod.core.Tween;

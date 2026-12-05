@@ -82,6 +82,8 @@ public enum ConfigOption {
             c -> c.extended().listScrollFrequency()),
     TEXT_FIELDS_ENABLED(Group.EXTENDED, "textFields", c -> c.extended().textFields()),
     TEXT_CARET_FADE(Group.EXTENDED, "textCaretFade", Unit.PERCENT, 0, 1, 0.05, c -> c.extended().textCaretFade()),
+    TEXT_SHAKE(Group.EXTENDED, "textShake", Unit.PIXELS, 0, 3, 0.05, c -> c.extended().textShake()),
+    TEXT_CHAR_LIFT(Group.EXTENDED, "textCharLift", Unit.PIXELS, 0, 10, 0.25, c -> c.extended().textCharLift()),
     TRANSITIONS_ENABLED(Group.EXTENDED, "transitions", c -> c.extended().transitions()),
     TRANSITION_OFFSET(Group.EXTENDED, "transitionOffset", Unit.PIXELS, 0, 12, 0.25,
             c -> c.extended().transitionOffset()),

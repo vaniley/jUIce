@@ -7,6 +7,7 @@ import dev.juicemod.client.config.ConfigOption.Group;
 import dev.juicemod.client.config.JuiceConfig;
 import dev.juicemod.client.config.Preset;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
@@ -61,6 +62,7 @@ public final class JuiceConfigScreen extends Screen {
     private int previewY;
     private int footerY;
     private boolean captionVisible;
+    private final List<OptionControl> optionControls = new ArrayList<>();
 
     public JuiceConfigScreen(Screen parent) {
         super(Component.translatable("juice.config.title"));
@@ -85,6 +87,7 @@ public final class JuiceConfigScreen extends Screen {
         double savedScroll = preserveScroll && optionsPanel != null ? optionsPanel.scrollAmount() : 0;
         clearWidgets();
         clearFocus();
+        optionControls.clear();
         int contentWidth = Math.min(440, width - 16);
         int left = (width - contentWidth) / 2;
         boolean compact = height < 250;
@@ -268,6 +271,7 @@ public final class JuiceConfigScreen extends Screen {
                             ConfigOption.LIST_SCROLL_FREQUENCY);
                     addSection(panel, rowWidth, columns, columnWidth, "extended.screens",
                             ConfigOption.TEXT_FIELDS_ENABLED, ConfigOption.TEXT_CARET_FADE,
+                            ConfigOption.TEXT_SHAKE, ConfigOption.TEXT_CHAR_LIFT,
                             ConfigOption.TRANSITIONS_ENABLED, ConfigOption.TRANSITION_OFFSET,
                             ConfigOption.STAGGER_ENABLED, ConfigOption.STAGGER_DELAY);
                     addSection(panel, rowWidth, columns, columnWidth, "extended.hud",
@@ -385,6 +389,7 @@ public final class JuiceConfigScreen extends Screen {
                     description, display(option, defaultValue))));
         }
         widget.active = isOptionRelevant(option, current);
+        optionControls.add(new OptionControl(option, widget));
         return widget;
     }
 
@@ -439,7 +444,8 @@ public final class JuiceConfigScreen extends Screen {
                     || option == ConfigOption.LIST_SCROLL_FREQUENCY) && !config.extended().lists()) {
                 return false;
             }
-            if (option == ConfigOption.TEXT_CARET_FADE && !config.extended().textFields()) {
+            if ((option == ConfigOption.TEXT_CARET_FADE || option == ConfigOption.TEXT_SHAKE
+                    || option == ConfigOption.TEXT_CHAR_LIFT) && !config.extended().textFields()) {
                 return false;
             }
             if (option == ConfigOption.TRANSITION_OFFSET && !config.extended().transitions()) {
@@ -460,8 +466,12 @@ public final class JuiceConfigScreen extends Screen {
 
     private void adjust(ConfigOption option, double value) {
         ConfigManager.adjust(option, value);
+        JuiceConfig current = ConfigManager.current();
         if (presetButton != null) {
-            presetButton.setValue(ConfigManager.current().preset());
+            presetButton.setValue(current.preset());
+        }
+        for (OptionControl control : optionControls) {
+            control.widget().active = isOptionRelevant(control.option(), current);
         }
         status = null;
     }
@@ -582,6 +592,8 @@ public final class JuiceConfigScreen extends Screen {
     }
 
     private enum Rebuild { SECTION, PRESET, TAB_RESET, MODE, REFRESH }
+
+    private record OptionControl(ConfigOption option, AbstractWidget widget) {}
 
     private final class OptionsPanel extends ContainerObjectSelectionList<OptionsPanel.Entry> {
         private final int rowWidth;
@@ -732,7 +744,7 @@ public final class JuiceConfigScreen extends Screen {
 
         @Override
         public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-            if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && isMouseOver(event.x(), event.y())) {
+            if (active && event.button() == InputConstants.MOUSE_BUTTON_RIGHT && isMouseOver(event.x(), event.y())) {
                 super.setValue(defaultPosition);
                 return true;
             }
