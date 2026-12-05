@@ -35,6 +35,13 @@ class ConfigTest {
         custom = ConfigCodec.update(custom, ConfigOption.BUTTON_SHINE_CHANCE, 0.45);
         custom = ConfigCodec.update(custom, ConfigOption.ITEM_PICKUP, 0);
         custom = ConfigCodec.update(custom, ConfigOption.TEXT_FIELDS_ENABLED, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.CHAT_ENABLED, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.BOSS_BARS_ENABLED, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.TAB_LIST_ENABLED, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.SUBTITLES_ENABLED, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.TOASTS_ENABLED, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.CONTAINERS_ENABLED, 0);
+        custom = ConfigCodec.update(custom, ConfigOption.ADVANCEMENTS_ENABLED, 0);
         custom = ConfigCodec.update(custom, ConfigOption.HUD_HOTBAR_GLIDE, 12);
         assertEquals(Preset.CUSTOM, custom.preset());
         assertEquals(18.5, custom.buttons().magnetism());
@@ -42,6 +49,13 @@ class ConfigTest {
         assertEquals(0.45, custom.buttons().shineChance());
         assertFalse(custom.inventory().pickup());
         assertFalse(custom.extended().textFields());
+        assertFalse(custom.extended().chat());
+        assertFalse(custom.extended().bossBars());
+        assertFalse(custom.extended().tabList());
+        assertFalse(custom.extended().subtitles());
+        assertFalse(custom.extended().toasts());
+        assertFalse(custom.extended().containers());
+        assertFalse(custom.extended().advancements());
         assertEquals(12, custom.extended().hudHotbarGlide());
         assertEquals(custom, roundTrip(custom));
         JuiceConfig resetButtons = ConfigCodec.resetGroup(custom, ConfigOption.Group.BUTTONS);

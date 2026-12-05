@@ -51,6 +51,13 @@ On 2026-12-02, the packaged alpha.3 JAR ran in an isolated Minecraft 26.3 profil
 - Built the updated package and verified the icon path in `fabric.mod.json`, the matching PNG inside the JAR, and archive integrity.
 - Ran 50 tests with zero failures during the clean alpha.3 release build. Verified that the packaged license matches the repository's GPL-3.0 text.
 
+## Alpha.6 checks
+
+- Ran `./gradlew clean build` on Temurin 25 with automated tests covering `animation-core` plus config persistence (`ConfigTest`), `ChatMotion`, `BossBarMotion`, `TabListMotion`, `SubtitleMotion`, `ToastMotion`, `ContainerArrival`, `FurnaceMotion`, `TabHoverMotion`, `RecipeBookMotion`, and `AdvancementsMotion`.
+- Ran `runClient` under headless `gamescope` (`960 × 540`, `NVIDIA GeForce GTX 1070`, Fabric Loader 0.20.1, Minecraft 26.3, GUI scale 2, vanilla resource pack):
+  - Verified the compact `j` Options button placement next to `Done` and inspected `jUIce Settings` (`More` tab).
+  - Exercised `CreateWorldScreen` menu tabs, Creative inventory tabs, Survival inventory with Recipe Book open, lit Furnace screen (`Furnace crackles` subtitles active), custom Boss Bar, Chat messages, Recipe Toast, Tab list, and Advancements screen with zero Mixin or runtime errors in `latest.log`.
+
 ## Alpha.5 checks
 
 - Ran `./gradlew clean build` under Temurin 25.0.5+8 with 62 passing automated tests (18 in `animation-core` and 44 client tests) and zero skipped or failing cases.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-alpha.6
+
+- Add spring-animated chat message entrance and smooth scroll interpolation (automatically yields when `chatanimation` is loaded).
+- Add spring-smoothed boss bar health fill/drain and subtle vertical hit/entrance nudge.
+- Add crisp slide-and-scale reveal for the multiplayer player tab list when holding `Tab`, plus horizontal slide-in for newly audible HUD subtitles and underdamped spring entrance/slot gliding for toasts.
+- Add brief container screen pop-in arrival (keeping full-screen background dim unscaled), hover/selection lift on menu and creative tabs, slide-in for the recipe book drawer, hover scaling on recipe tiles, and spring smoothing on furnace flame and smelting progress bars.
+- Add inertial drag coasting, smoothed wheel scrolling, and node hover scaling to the advancements screen.
+- Replace the wide Options menu settings button with a compact `j` icon button next to `Done`, and add per-feature toggles under **More → Screens / HUD** with English and Russian translations.
+
 ## 0.1.0-alpha.5
 
 - Add subtle text-field micro-tremor on click, typing, and deletion, plus spring-animated character emergence from slightly below with opacity fade-in. Add `Text Field Tremor` and `Character Pop Lift` settings under **More → Text Fields & Transitions** (preserving schema version 3 compatibility).

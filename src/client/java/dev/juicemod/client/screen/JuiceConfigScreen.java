@@ -273,18 +273,23 @@ public final class JuiceConfigScreen extends Screen {
                             ConfigOption.TEXT_FIELDS_ENABLED, ConfigOption.TEXT_CARET_FADE,
                             ConfigOption.TEXT_SHAKE, ConfigOption.TEXT_CHAR_LIFT,
                             ConfigOption.TRANSITIONS_ENABLED, ConfigOption.TRANSITION_OFFSET,
-                            ConfigOption.STAGGER_ENABLED, ConfigOption.STAGGER_DELAY);
+                            ConfigOption.STAGGER_ENABLED, ConfigOption.STAGGER_DELAY,
+                            ConfigOption.CONTAINERS_ENABLED, ConfigOption.ADVANCEMENTS_ENABLED);
                     addSection(panel, rowWidth, columns, columnWidth, "extended.hud",
                             ConfigOption.HUD_ENABLED, ConfigOption.HUD_HOTBAR_GLIDE,
                             ConfigOption.HUD_PULSE_SCALE, ConfigOption.HUD_INDICATOR_LIFT,
-                            ConfigOption.HUD_ACTIONBAR_LIFT, ConfigOption.REDUCED_MOTION);
+                            ConfigOption.HUD_ACTIONBAR_LIFT, ConfigOption.CHAT_ENABLED,
+                            ConfigOption.BOSS_BARS_ENABLED, ConfigOption.TAB_LIST_ENABLED,
+                            ConfigOption.SUBTITLES_ENABLED, ConfigOption.TOASTS_ENABLED,
+                            ConfigOption.REDUCED_MOTION);
                 } else {
                     addSection(panel, rowWidth, columns, columnWidth, "extended.overlays",
                             ConfigOption.TOOLTIPS_ENABLED, ConfigOption.LISTS_ENABLED,
                             ConfigOption.LIST_OVERSCROLL, ConfigOption.TEXT_FIELDS_ENABLED);
                     addSection(panel, rowWidth, columns, columnWidth, "extended.hud",
-                            ConfigOption.TRANSITIONS_ENABLED, ConfigOption.HUD_ENABLED,
-                            ConfigOption.REDUCED_MOTION);
+                            ConfigOption.TRANSITIONS_ENABLED, ConfigOption.CONTAINERS_ENABLED,
+                            ConfigOption.HUD_ENABLED, ConfigOption.CHAT_ENABLED,
+                            ConfigOption.TOASTS_ENABLED, ConfigOption.REDUCED_MOTION);
                 }
                 panel.addSectionHeader(Component.translatable("juice.config.section.extended.preview"));
                 ensureTextPreview(rowWidth);

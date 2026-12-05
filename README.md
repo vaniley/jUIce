@@ -29,15 +29,15 @@ Recorded in Minecraft 26.3 with a tuned Bouncy preset. Select a preview to open 
 | --- | --- |
 | Buttons and toggles | Magnetic hover, diagonal shine, spring press, focus emphasis, and toggle feedback |
 | Sliders | Handle stretch and lag, track emphasis, settling, and optional screen shake when a fast drag hits the end of the range |
-| Inventory | Item tilt and hover scale, slot highlights, pickup and placement feedback, stack pulses, and durability bar transitions |
-| Menus and text | Tooltip transitions with cursor-follow lag and swing, smooth scrolling in supported lists, text-field focus, click/type tremor, spring character pop-in, caret feedback, and short menu arrivals |
-| HUD | Animated hotbar selection, XP, health, hunger, effects, and action-bar feedback |
+| Inventory | Item tilt and hover scale, slot highlights, pickup and placement feedback, stack pulses, durability bar transitions, brief container screen pop-in, creative tab lift, recipe book slide-in and tile hover, and furnace flame/progress smoothing |
+| Menus and text | Compact `j` Options entry next to Done, tooltip transitions with cursor-follow lag and swing, smooth scrolling in supported lists, menu tab feedback, advancements inertial pan and node hover, text-field focus, click/type tremor, spring character pop-in, caret feedback, and short menu arrivals |
+| HUD | Animated hotbar selection, XP, health, hunger, effects, action-bar feedback, chat entrance/scroll, boss bar health smoothing, player tab list reveal, subtitle slide-in, and toast gliding |
 
 ## Install
 
 1. Set up **Minecraft Java Edition 26.3** with **Fabric Loader 0.20.1 or later** and **Java 25**.
 2. Download the jUIce JAR from [Modrinth](https://modrinth.com/project/juice-lazarrew/versions) or [GitHub Releases](https://github.com/vaniley/jUIce/releases) and place it in the profile's `mods` folder. The required Fabric resource loader modules are bundled. Mod Menu is optional.
-3. Launch the game and open **Options → jUIce Settings**.
+3. Launch the game and open **Options → j** (or via **Mod Menu**).
 
 jUIce runs on the client and can be used in singleplayer and on servers that accept a vanilla 26.3 client. The current release is an alpha. See the [compatibility notes](docs/COMPATIBILITY.md) for tested environments and mod combinations.
 
@@ -57,11 +57,11 @@ Use JDK 25 and the Gradle wrapper.
 ./gradlew smokeClient
 ```
 
-The distributable is `build/libs/juice-0.1.0-alpha.5.jar`. The smoke task launches that artifact in a separate Fabric profile. See [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md), and the [Changelog](CHANGELOG.md).
+The distributable is `build/libs/juice-0.1.0-alpha.6.jar`. The smoke task launches that artifact in a separate Fabric profile. See [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md), and the [Changelog](CHANGELOG.md).
 
 ## По-русски
 
-jUIce добавляет анимации ванильным кнопкам, ползункам, подсказкам, предметам в инвентаре и элементам HUD. Для установки нужны **Minecraft Java Edition 26.3**, **Fabric Loader 0.20.1 или новее** и **Java 25**. Поместите JAR в папку `mods` и откройте **Настройки → Настройки jUIce**. Там можно выбрать пресет, уменьшить движение и настроить отдельные эффекты.
+jUIce добавляет анимации ванильным кнопкам, ползункам, подсказкам, предметам и контейнерам, полям текста, достижениям и элементам HUD. Для установки нужны **Minecraft Java Edition 26.3**, **Fabric Loader 0.20.1 или новее** и **Java 25**. Поместите JAR в папку `mods` и откройте **Настройки → j** (или через Mod Menu). Там можно выбрать пресет, уменьшить движение и настроить отдельные эффекты.
 
 ## License
 

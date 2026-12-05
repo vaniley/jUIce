@@ -96,6 +96,13 @@ public enum ConfigOption {
             c -> c.extended().hudIndicatorLift()),
     HUD_ACTIONBAR_LIFT(Group.EXTENDED, "hudActionbarLift", Unit.PIXELS, 0, 8, 0.25,
             c -> c.extended().hudActionbarLift()),
+    CHAT_ENABLED(Group.EXTENDED, "chat", c -> c.extended().chat()),
+    BOSS_BARS_ENABLED(Group.EXTENDED, "bossBars", c -> c.extended().bossBars()),
+    TAB_LIST_ENABLED(Group.EXTENDED, "tabList", c -> c.extended().tabList()),
+    SUBTITLES_ENABLED(Group.EXTENDED, "subtitles", c -> c.extended().subtitles()),
+    TOASTS_ENABLED(Group.EXTENDED, "toasts", c -> c.extended().toasts()),
+    CONTAINERS_ENABLED(Group.EXTENDED, "containers", c -> c.extended().containers()),
+    ADVANCEMENTS_ENABLED(Group.EXTENDED, "advancements", c -> c.extended().advancements()),
     REDUCED_MOTION(Group.EXTENDED, "reducedMotion", c -> c.extended().reducedMotion());
 
     public enum Group {

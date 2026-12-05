@@ -39,5 +39,6 @@ The risk notes below are based on upstream source and published versions. Each m
 | [EMI](https://github.com/emilyploszaj/emi) | The upstream 26.3 Fabric release was unavailable in the [project version index](https://modrinth.com/mod/emi/versions) examined on 2026-12-01. Check recipe overlay placement and input routing if a compatible release becomes available. |
 | [REI](https://github.com/shedaniel/RoughlyEnoughItems/tree/26.3) and [JEI](https://github.com/mezz/JustEnoughItems/tree/26.3) | These overlays share inventory screen space and input. Check recipe and usage keys, panel clicks, creative tabs, and slots adjacent to an overlay. Their custom widgets may bypass vanilla hooks. |
 | Resource packs | Verify transparent button sprites and replacement hover sprites. Check 2D and 3D item models, enchanted glint, oversized models, stack counts, and tooltip layering. |
+| [Chat Animation](https://modrinth.com/mod/chatanimation) | jUIce automatically disables its own chat entrance and scroll animation when `chatanimation` is loaded to prevent double movement. |
 
 For a compatibility report, include the Minecraft, Fabric Loader, jUIce, and other mod versions, the active resource packs and graphics backend, the screen and reproduction steps, and the smallest configuration that reproduces the issue.

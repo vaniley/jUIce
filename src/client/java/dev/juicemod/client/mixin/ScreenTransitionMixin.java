@@ -24,7 +24,64 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Screen.class)
 abstract class ScreenTransitionMixin implements ScreenArrivalTarget {
     @Shadow @Final protected Minecraft minecraft;
+    @Shadow public int width;
+    @Shadow public int height;
     @Unique private ScreenArrival juice$arrival;
+    @Unique private dev.juicemod.client.transition.ContainerArrival juice$containerArrival;
+
+    @Override
+    public void juice$setContainerArrival(dev.juicemod.client.transition.ContainerArrival arrival) {
+        this.juice$containerArrival = arrival;
+    }
+
+    @com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod(method = "extractRenderStateWithTooltipAndSubtitles")
+    private void juice$wrapContainerArrival(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta,
+                                            Operation<Void> original) {
+        if (juice$containerArrival == null) {
+            original.call(graphics, mouseX, mouseY, delta);
+            return;
+        }
+        juice$containerArrival.advance(System.nanoTime(), ConfigManager.current());
+        if (juice$containerArrival.isDone()) {
+            juice$containerArrival = null;
+            original.call(graphics, mouseX, mouseY, delta);
+            return;
+        }
+        float centerX = width * 0.5f;
+        float centerY = height * 0.5f;
+        float scale = juice$containerArrival.scale();
+        float offsetY = juice$containerArrival.offsetY();
+        graphics.pose().pushMatrix();
+        try {
+            graphics.pose().translate(centerX, centerY + offsetY);
+            graphics.pose().scale(scale, scale);
+            graphics.pose().translate(-centerX, -centerY);
+            original.call(graphics, mouseX, mouseY, delta);
+        } finally {
+            graphics.pose().popMatrix();
+        }
+    }
+
+    @com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod(method = "extractTransparentBackground")
+    private void juice$keepTransparentDimFullscreen(GuiGraphicsExtractor graphics, Operation<Void> original) {
+        if (juice$containerArrival == null || juice$containerArrival.isDone()) {
+            original.call(graphics);
+            return;
+        }
+        float centerX = width * 0.5f;
+        float centerY = height * 0.5f;
+        float invScale = 1f / Math.max(0.5f, juice$containerArrival.scale());
+        float offsetY = juice$containerArrival.offsetY();
+        graphics.pose().pushMatrix();
+        try {
+            graphics.pose().translate(centerX, centerY);
+            graphics.pose().scale(invScale, invScale);
+            graphics.pose().translate(-centerX, -(centerY + offsetY));
+            original.call(graphics);
+        } finally {
+            graphics.pose().popMatrix();
+        }
+    }
 
     @Override
     public void juice$setArrival(ScreenArrival arrival) {

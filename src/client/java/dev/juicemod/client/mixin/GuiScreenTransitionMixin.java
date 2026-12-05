@@ -39,6 +39,16 @@ abstract class GuiScreenTransitionMixin {
         SliderImpactPresentation.cancel();
         if (screen != null) {
             ((ScreenArrivalTarget) screen).juice$setArrival(null);
+            ((ScreenArrivalTarget) screen).juice$setContainerArrival(null);
+        }
+        JuiceConfig config = ConfigManager.current();
+        boolean eligible = config.enabled() && config.intensity() > 0
+            && !config.extended().reducedMotion() && minecraft.isWindowActive();
+        if (next instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) {
+            if (eligible && config.extended().containers()) {
+                ((ScreenArrivalTarget) next).juice$setContainerArrival(new dev.juicemod.client.transition.ContainerArrival(System.nanoTime(), config));
+            }
+            return;
         }
         if (!(next instanceof TitleScreen || next instanceof PauseScreen || next instanceof OptionsScreen
             || next instanceof OptionsSubScreen || next instanceof JoinMultiplayerScreen
@@ -46,9 +56,7 @@ abstract class GuiScreenTransitionMixin {
             || next instanceof PackSelectionScreen || next instanceof JuiceConfigScreen)) {
             return;
         }
-        JuiceConfig config = ConfigManager.current();
-        if (config.enabled() && config.intensity() > 0 && config.extended().transitions()
-            && !config.extended().reducedMotion() && minecraft.isWindowActive()) {
+        if (eligible && config.extended().transitions()) {
             ((ScreenArrivalTarget) next).juice$setArrival(new ScreenArrival(System.nanoTime(), config));
         }
     }

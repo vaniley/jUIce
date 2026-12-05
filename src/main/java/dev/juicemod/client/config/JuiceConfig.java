@@ -133,7 +133,9 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
                            double hudHotbarGlide, double hudPulseScale, double listOverscroll,
                            double listScrollFrequency, double textCaretFade, double hudIndicatorLift,
                            double hudActionbarLift, double tooltipLag, double tooltipSwing,
-                           double textShake, double textCharLift) {
+                           double textShake, double textCharLift,
+                           boolean chat, boolean bossBars, boolean tabList, boolean subtitles,
+                           boolean toasts, boolean containers, boolean advancements) {
         public Extended(boolean tooltips, boolean lists, boolean textFields, boolean transitions, boolean hud,
                         boolean stagger, boolean reducedMotion) {
             this(tooltips, lists, textFields, transitions, hud, stagger, reducedMotion,
@@ -165,6 +167,21 @@ public record JuiceConfig(int version, Preset preset, boolean enabled, double in
                     listHighlightOpacity, transitionOffset, staggerDelayMs, hudHotbarGlide, hudPulseScale,
                     listOverscroll, listScrollFrequency, textCaretFade, hudIndicatorLift, hudActionbarLift,
                     tooltipLag, tooltipSwing, reducedMotion ? 0 : 0.55, reducedMotion ? 0 : 4.0);
+        }
+
+        public Extended(boolean tooltips, boolean lists, boolean textFields, boolean transitions, boolean hud,
+                        boolean stagger, boolean reducedMotion, double tooltipScale, double tooltipFade,
+                        double listHighlightOpacity, double transitionOffset, double staggerDelayMs,
+                        double hudHotbarGlide, double hudPulseScale, double listOverscroll,
+                        double listScrollFrequency, double textCaretFade, double hudIndicatorLift,
+                        double hudActionbarLift, double tooltipLag, double tooltipSwing,
+                        double textShake, double textCharLift) {
+            this(tooltips, lists, textFields, transitions, hud, stagger, reducedMotion, tooltipScale, tooltipFade,
+                    listHighlightOpacity, transitionOffset, staggerDelayMs, hudHotbarGlide, hudPulseScale,
+                    listOverscroll, listScrollFrequency, textCaretFade, hudIndicatorLift, hudActionbarLift,
+                    tooltipLag, tooltipSwing, textShake, textCharLift,
+                    !reducedMotion, true, !reducedMotion, !reducedMotion,
+                    !reducedMotion, !reducedMotion, !reducedMotion);
         }
 
         public Extended {

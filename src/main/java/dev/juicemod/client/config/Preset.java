@@ -52,7 +52,8 @@ public enum Preset {
                 fullMotion ? 0.014 : 0, 0.22, 0.055, fullMotion ? 1.75 : 0, fullMotion ? 20 : 0,
                 fullMotion ? 7 : 0, fullMotion ? 0.055 : 0, fullMotion ? 5 : 0, 26,
                 fullMotion ? 0.24 : 0, fullMotion ? 0.55 : 0, fullMotion ? 1.5 : 0,
-                fullMotion ? 3 : 0, fullMotion ? 3.5 : 0, textShake, textCharLift);
+                fullMotion ? 3 : 0, fullMotion ? 3.5 : 0, textShake, textCharLift,
+                fullMotion, true, fullMotion, fullMotion, fullMotion, fullMotion, fullMotion);
         return new JuiceConfig(JuiceConfig.VERSION, this, enabled, 1, 1, frequency, damping, debug, buttons,
                 sliders, inventory, extended);
     }

@@ -96,7 +96,9 @@ final class ConfigCodec {
             case TOOLTIPS_ENABLED, TOOLTIP_SCALE, TOOLTIP_FADE, TOOLTIP_LAG, TOOLTIP_SWING, LISTS_ENABLED, LIST_HIGHLIGHT_OPACITY,
                  LIST_OVERSCROLL, LIST_SCROLL_FREQUENCY, TEXT_FIELDS_ENABLED, TEXT_CARET_FADE, TEXT_SHAKE,
                  TEXT_CHAR_LIFT, TRANSITIONS_ENABLED, TRANSITION_OFFSET, STAGGER_ENABLED, STAGGER_DELAY, HUD_ENABLED,
-                 HUD_HOTBAR_GLIDE, HUD_PULSE_SCALE, HUD_INDICATOR_LIFT, HUD_ACTIONBAR_LIFT, REDUCED_MOTION -> new JuiceConfig(JuiceConfig.VERSION, preset,
+                 HUD_HOTBAR_GLIDE, HUD_PULSE_SCALE, HUD_INDICATOR_LIFT, HUD_ACTIONBAR_LIFT,
+                 CHAT_ENABLED, BOSS_BARS_ENABLED, TAB_LIST_ENABLED, SUBTITLES_ENABLED, TOASTS_ENABLED,
+                 CONTAINERS_ENABLED, ADVANCEMENTS_ENABLED, REDUCED_MOTION -> new JuiceConfig(JuiceConfig.VERSION, preset,
                     config.enabled(), config.intensity(), config.speed(), config.springFrequency(),
                     config.dampingRatio(), config.debug(), b, s, inv, updateExtended(ext, option, normalized, flag));
         };
@@ -185,7 +187,14 @@ final class ConfigCodec {
                 option == ConfigOption.TOOLTIP_LAG ? v : e.tooltipLag(),
                 option == ConfigOption.TOOLTIP_SWING ? v : e.tooltipSwing(),
                 option == ConfigOption.TEXT_SHAKE ? v : e.textShake(),
-                option == ConfigOption.TEXT_CHAR_LIFT ? v : e.textCharLift());
+                option == ConfigOption.TEXT_CHAR_LIFT ? v : e.textCharLift(),
+                option == ConfigOption.CHAT_ENABLED ? f : e.chat(),
+                option == ConfigOption.BOSS_BARS_ENABLED ? f : e.bossBars(),
+                option == ConfigOption.TAB_LIST_ENABLED ? f : e.tabList(),
+                option == ConfigOption.SUBTITLES_ENABLED ? f : e.subtitles(),
+                option == ConfigOption.TOASTS_ENABLED ? f : e.toasts(),
+                option == ConfigOption.CONTAINERS_ENABLED ? f : e.containers(),
+                option == ConfigOption.ADVANCEMENTS_ENABLED ? f : e.advancements());
     }
 
     static JuiceConfig resetGroup(JuiceConfig config, ConfigOption.Group group) {
