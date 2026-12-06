@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0
+
+First stable release for Minecraft Java Edition 26.3, Fabric Loader 0.20.1+, and Java 25, graduating from `0.1.0-alpha.1` through `0.1.0-alpha.6`:
+
+- **Buttons, toggles & sliders**: Magnetic hover, diagonal shine, spring press and toggle pulse, slider handle stretch and lag, track emphasis, and optional screen shake on fast edge impact.
+- **Inventory & containers**: Item hover tilt and magnetism, slot highlights, pickup/placement/stack pulses, durability bar transitions, container screen pop-in arrival, creative tab lift, recipe book slide-in and tile hover, and furnace flame/progress smoothing.
+- **Menus, tooltips, lists, text & advancements**: Deferred tooltip fade, resize ease, and cursor-follow lag and swing; smooth wheel scrolling and row highlights in selection lists; text-field focus, caret fade, click/type tremor, and character pop-in; menu arrival transitions and optional stagger; advancements inertial pan and node hover scaling.
+- **HUD & overlays**: Smooth hotbar selection, XP, health, hunger, effects, action-bar notifications, chat entrance/scroll (auto-yielding to `chatanimation`), boss bar health smoothing, player tab list reveal, subtitle slide-in, and toast gliding.
+- **Settings & localization**: Compact `j` Options entry next to `Done`, optional Mod Menu integration, live previews, Basic and Advanced views, 6 presets (`Subtle`, `Smooth`, `Juicy`, `Bouncy`, `Custom`, `Reduced Motion`), schema v3 persistence with legacy migration, and full English and Russian translations.
+
 ## 0.1.0-alpha.6
 
 - Add spring-animated chat message entrance and smooth scroll interpolation (automatically yields when `chatanimation` is loaded).

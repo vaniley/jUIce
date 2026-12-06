@@ -39,7 +39,7 @@ Recorded in Minecraft 26.3 with a tuned Bouncy preset. Select a preview to open 
 2. Download the jUIce JAR from [Modrinth](https://modrinth.com/project/juice-lazarrew/versions) or [GitHub Releases](https://github.com/vaniley/jUIce/releases) and place it in the profile's `mods` folder. The required Fabric resource loader modules are bundled. Mod Menu is optional.
 3. Launch the game and open **Options → j** (or via **Mod Menu**).
 
-jUIce runs on the client and can be used in singleplayer and on servers that accept a vanilla 26.3 client. The current release is an alpha. See the [compatibility notes](docs/COMPATIBILITY.md) for tested environments and mod combinations.
+jUIce runs on the client and can be used in singleplayer and on servers that accept a vanilla 26.3 client. See the [compatibility notes](docs/COMPATIBILITY.md) for tested environments and mod combinations.
 
 ## Tune the motion
 
@@ -57,7 +57,7 @@ Use JDK 25 and the Gradle wrapper.
 ./gradlew smokeClient
 ```
 
-The distributable is `build/libs/juice-0.1.0-alpha.6.jar`. The smoke task launches that artifact in a separate Fabric profile. See [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md), and the [Changelog](CHANGELOG.md).
+The distributable is `build/libs/juice-0.1.0.jar`. The smoke task launches that artifact in a separate Fabric profile. See [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md), and the [Changelog](CHANGELOG.md).
 
 ## По-русски
 

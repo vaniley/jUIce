@@ -12,5 +12,5 @@
 | P2 | Open | Extend notification coverage beyond the action bar where a compatible hook is available |
 | P2 | Investigate | Quick move destination signal with reliable multi-stack semantics |
 | P2 | Open | Add a second version adapter when there is a tested target |
-| Release | Done | Prepare the Modrinth draft and gallery, add demo previews to the GitHub prerelease, and package the mod icon |
-| Release | Done | Adopt GPL-3.0-only and prepare the alpha.3 source and binary release |
+| Release | Done | Prepare the Modrinth draft and gallery, add demo previews to the GitHub release, and package the mod icon |
+| Release | Done | Adopt GPL-3.0-only and prepare the 0.1.0 source and binary release |

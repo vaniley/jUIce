@@ -51,6 +51,13 @@ On 2026-12-02, the packaged alpha.3 JAR ran in an isolated Minecraft 26.3 profil
 - Built the updated package and verified the icon path in `fabric.mod.json`, the matching PNG inside the JAR, and archive integrity.
 - Ran 50 tests with zero failures during the clean alpha.3 release build. Verified that the packaged license matches the repository's GPL-3.0 text.
 
+## 0.1.0 checks
+
+- Ran `./gradlew clean build` under Temurin `25.0.5+8` with 68 passing automated tests (18 in `animation-core` and 50 in the main/client test suite) and zero skipped or failed cases.
+- Ran `./gradlew :animation-core:benchmark` under Java `25.0.5+8-LTS` (750,000 timed ops/round): critical spring median `24.82 ns/op`, elastic spring `51.67 ns/op`, overdamped spring `64.48 ns/op`, settled spring `5.72 ns/op`, Bézier tween `58.17 ns/op` (checksum `374997.246622`).
+- Launched the packaged `build/libs/juice-0.1.0.jar` via `./gradlew smokeClient` in `build/smoke-client` (Minecraft 26.3, Fabric Loader `0.20.1`, Vulkan `1.4.312 NVIDIA 580.196.07` on `NVIDIA GeForce GTX 1070`, Wayland SDL driver, vanilla resource pack, no optional mods): loaded `juice 0.1.0` and nested `dev_juicemod_animation-core 0.1.0`, built all texture atlases, and rendered the initial onboarding screen with zero Mixin or jUIce runtime errors in `latest.log`.
+- Verified SHA-256 digests: `juice-0.1.0.jar` (`c32efdbe643c3be4aec4bfd1308f6acdb74603d9bcc3180dbff44db4a473634d`) and `juice-0.1.0-sources.jar` (`34c2072a335ad2731c1a369909dbb71cfba8ff58911e05bf7cc1cfd305247c50`).
+
 ## Alpha.6 checks
 
 - Ran `./gradlew clean build` on Temurin 25 with automated tests covering `animation-core` plus config persistence (`ConfigTest`), `ChatMotion`, `BossBarMotion`, `TabListMotion`, `SubtitleMotion`, `ToastMotion`, `ContainerArrival`, `FurnaceMotion`, `TabHoverMotion`, `RecipeBookMotion`, and `AdvancementsMotion`.

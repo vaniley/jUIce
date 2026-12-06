@@ -6,4 +6,4 @@ A button should acknowledge a pointer or keyboard action quickly. A selected ite
 
 Preserve resource-pack sprites, pixel art, layout, narration, control semantics, and player muscle memory. Develop motion per control and preserve the original coordinate space for input. Favor bounded effects with visibly distinct hover, press, and focus states. Provide a global switch and a reduced-motion preset.
 
-The alpha began with everyday controls and common inventory interactions. It now includes bounded motion in menus, utility widgets, and the HUD. Expand coverage as the visual and compatibility matrix grows.
+jUIce began with everyday controls and common inventory interactions. It now includes bounded motion across menus, utility widgets, containers, advancements, and the HUD. Expand compatibility and coverage as the verification matrix grows.
