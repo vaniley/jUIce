@@ -25,7 +25,7 @@ These seams operate during GUI extraction. Minecraft submits the extracted rende
 
 ## Mod and resource pack checks
 
-The alpha.3 demo capture exercised vanilla menus and the player inventory on Linux/Xvfb with Mesa llvmpipe OpenGL and no optional mods. The [capture notes](TESTING.md#alpha3-demo-capture) list the tested interactions.
+The alpha.3 demo capture exercised vanilla menus and the player inventory on Linux/Xvfb with Mesa llvmpipe OpenGL and no optional mods. The [capture notes](TESTING.md#alpha3-demo-capture) list the tested interactions. Startup smoke tests for `0.1.0` also verified clean Mixin loading and initialization with `Fabric API 0.169.0+26.3`, `Mod Menu 21.0.2`, `Sodium 0.9.4-beta.3`, `Iris 1.12.3+26.3`, `ImmediatelyFast 1.17.1+26.3`, `REI 26.3.824`, and `JEI 31.25.0.136` (see [0.1.0 checks](TESTING.md#010-checks)); interactive in-game overlay and shader checks remain open.
 
 The risk notes below are based on upstream source and published versions. Each mod combination needs a separate in-game check. Button sprites submitted by vanilla’s default background hook receive the face effects. Custom image buttons can use the scale and movement from the general button extraction hook.
 
