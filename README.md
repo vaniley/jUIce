@@ -4,7 +4,7 @@
   <p><strong>Give your Minecraft UI some juice.</strong></p>
   <p>Client-side motion for the vanilla interface of Minecraft Java Edition.</p>
   <p>
-    <a href="https://modrinth.com/project/juice-lazarrew">Modrinth</a> ·
+    <a href="https://modrinth.com/mod/juice-ui">Modrinth</a> ·
     <a href="https://github.com/vaniley/jUIce/releases">GitHub Releases</a> ·
     <a href="docs/CONFIGURATION.md">Configuration</a>
   </p>
@@ -21,7 +21,7 @@ Recorded in Minecraft 26.3 with a tuned Bouncy preset. Select a preview to open 
 | --- | --- |
 | [![A menu button follows the cursor, catches a glint, and compresses on click](https://cdn.modrinth.com/data/1yrCmlkq/images/c9c4b6067dff874ced132b760b7d7e392a650518.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/c9c4b6067dff874ced132b760b7d7e392a650518.webp) | [![The Options menu shakes and settles after the FOV slider hits its limits](https://cdn.modrinth.com/data/1yrCmlkq/images/d77eb700351acad208608f04ba6ba80a594f8af2.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/d77eb700351acad208608f04ba6ba80a594f8af2.webp) |
 | **Tooltip follow and swing** | **Inventory feedback** |
-| [![The tooltip corner trails the cursor while the rest of the tooltip swings around it and settles in Creative Inventory](docs/media/tooltip-follow.webp)](docs/media/tooltip-follow.webp) | [![Inventory items lean toward the cursor as a player moves apples and splits an amethyst stack](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp) |
+| [![The tooltip corner trails the cursor while the rest of the tooltip swings around it and settles in Creative Inventory](https://cdn.modrinth.com/data/1yrCmlkq/images/04f1eeb903a7a0b1e91b70c154265f0ecd045f36.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/04f1eeb903a7a0b1e91b70c154265f0ecd045f36.webp) | [![Inventory items lean toward the cursor as a player moves apples and splits an amethyst stack](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp) |
 
 ## What moves
 
@@ -36,7 +36,7 @@ Recorded in Minecraft 26.3 with a tuned Bouncy preset. Select a preview to open 
 ## Install
 
 1. Set up **Minecraft Java Edition 26.3** with **Fabric Loader 0.20.1 or later** and **Java 25**.
-2. Download the jUIce JAR from [Modrinth](https://modrinth.com/project/juice-lazarrew/versions) or [GitHub Releases](https://github.com/vaniley/jUIce/releases) and place it in the profile's `mods` folder. The required Fabric resource loader modules are bundled. Mod Menu is optional.
+2. Download the jUIce JAR from [Modrinth](https://modrinth.com/mod/juice-ui/versions) or [GitHub Releases](https://github.com/vaniley/jUIce/releases) and place it in the profile's `mods` folder. The required Fabric resource loader modules are bundled. Mod Menu is optional.
 3. Launch the game and open **Options → j** (or via **Mod Menu**).
 
 jUIce runs on the client and can be used in singleplayer and on servers that accept a vanilla 26.3 client. See the [compatibility notes](docs/COMPATIBILITY.md) for tested environments and mod combinations.
