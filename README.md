@@ -19,9 +19,9 @@ Recorded in Minecraft 26.3 with a tuned Bouncy preset. Select a preview to open 
 
 | Magnetic buttons | Slider impact and shake |
 | --- | --- |
-| [![A menu button follows the cursor, catches a glint, and compresses on click](https://cdn.modrinth.com/data/1yrCmlkq/images/c9c4b6067dff874ced132b760b7d7e392a650518.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/c9c4b6067dff874ced132b760b7d7e392a650518.webp) | [![The Options menu shakes and settles after the FOV slider hits its limits](https://cdn.modrinth.com/data/1yrCmlkq/images/d77eb700351acad208608f04ba6ba80a594f8af2.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/d77eb700351acad208608f04ba6ba80a594f8af2.webp) |
+| [![A menu button follows the cursor, catches a glint, and compresses on click](docs/media/magnetic-buttons.webp)](docs/media/magnetic-buttons.webp) | [![The Options menu shakes and settles after the FOV slider hits its limits](docs/media/slider-impact.webp)](docs/media/slider-impact.webp) |
 | **Tooltip follow and swing** | **Inventory feedback** |
-| [![The tooltip corner trails the cursor while the rest of the tooltip swings around it and settles in Creative Inventory](https://cdn.modrinth.com/data/1yrCmlkq/images/04f1eeb903a7a0b1e91b70c154265f0ecd045f36.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/04f1eeb903a7a0b1e91b70c154265f0ecd045f36.webp) | [![Inventory items lean toward the cursor as a player moves apples and splits an amethyst stack](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp)](https://cdn.modrinth.com/data/1yrCmlkq/images/b60931e741c479d79ac87f1a500cb89f14f93189.webp) |
+| [![The tooltip corner trails the cursor while the rest of the tooltip swings around it and settles in Creative Inventory](docs/media/tooltip-follow.webp)](docs/media/tooltip-follow.webp) | [![Inventory items lean toward the cursor as a player moves apples and splits an amethyst stack](docs/media/inventory-feedback.webp)](docs/media/inventory-feedback.webp) |
 
 ## What moves
 
